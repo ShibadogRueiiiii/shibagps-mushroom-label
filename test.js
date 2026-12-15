@@ -40,7 +40,9 @@ ok(!html.includes('.cat.open.opts'),'修CSS選擇器bug');
 ok(DEFAULT_SCRIPT_URL==='https://script.google.com/macros/s/AKfycbyPSFiHhsYXMl1IqK1o036H4-PyS3aCC5BswYiWueHh-WmXlfgfGxcwuPVUTebJcOHCwQ/exec','預設雲端網址寫死');
 ok(resolveScriptUrl('')===DEFAULT_SCRIPT_URL&&resolveScriptUrl(null)===DEFAULT_SCRIPT_URL&&resolveScriptUrl('  ')===DEFAULT_SCRIPT_URL,'未填/清空用預設網址');
 ok(resolveScriptUrl(' https://example.com/exec ')==='https://example.com/exec','自填網址覆寫預設');
-ok(PHOTOS.length===16,'照片16張');
+ok(PHOTOS.length===44,'照片44張');
+ok(PHOTOS.every(p=>p.src.endsWith('-v6.jpg')),'v6快取破除檔名');
+ok(new Set(PHOTOS.map(p=>p.id)).size===44,'照片id不重複');
 // 本機+雲端合併：雲端優先、同裝置同照片不重複計
 const merged=mergeVotes(
  [{photoId:'photo-001',species:'小紫蘑菇',deviceId:'me'},{photoId:'photo-001',species:'小紫蘑菇',deviceId:'other'}],
