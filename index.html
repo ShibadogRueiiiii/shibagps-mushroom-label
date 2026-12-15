@@ -14,11 +14,15 @@ main{max-width:560px;margin:0 auto;padding:12px}
 .photoWrap img{width:100%;display:block}
 .ring{position:absolute;width:22%;aspect-ratio:1;border:4px solid #FF3B30;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(255,255,255,.8);pointer-events:none}
 .q{font-size:17px;font-weight:700;margin:12px 0 4px}.hint{font-size:13px;color:#5b748f;margin:0 0 10px}
-input[type=search],input[type=text]{width:100%;padding:11px 12px;border:1.5px solid #bcd4f2;border-radius:12px;font-size:16px;margin-bottom:10px}
-.cat{margin-bottom:8px}.cat>button{width:100%;text-align:left;background:#16324F;color:#fff;border:0;border-radius:12px;padding:11px 14px;font-size:15px;font-weight:700;cursor:pointer}
-.opts{display:none;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0 2px}.cat.open.opts{display:grid}
-.opt{background:#E8F1FC;border:2px solid transparent;border-radius:12px;padding:12px 8px;font-size:15px;cursor:pointer;color:#16324F}
-.opt.sel{background:#2B7FFF;color:#fff;border-color:#16324F;font-weight:700}
+input[type=text]{width:100%;padding:11px 12px;border:1.5px solid #bcd4f2;border-radius:12px;font-size:16px;margin-bottom:10px}
+.cands{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}
+.cand{background:#E8F1FC;border:2.5px solid #bcd4f2;border-radius:16px;padding:20px 8px;font-size:18px;font-weight:700;cursor:pointer;color:#16324F;line-height:1.35;word-break:keep-all}
+.cand:active,.cand.sel{background:#2B7FFF;color:#fff;border-color:#16324F}
+.otherBtn{width:100%;background:#fff;color:#16324F;border:2px dashed #8fb3dd;border-radius:16px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:10px}
+.catName{font-size:15px;font-weight:800;color:#16324F;margin:14px 0 8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{background:#E8F1FC;border:2px solid #bcd4f2;border-radius:12px;padding:13px 6px;font-size:15px;font-weight:600;cursor:pointer;color:#16324F;line-height:1.3}
+.opt:active{background:#2B7FFF;color:#fff}
 .row{display:flex;gap:8px}.row button{flex:1}
 .btn{background:#2B7FFF;color:#fff;border:0;border-radius:999px;padding:14px;font-size:16px;font-weight:700;cursor:pointer}
 .btn:disabled{background:#a9c6e8}.btn.ghost{background:#fff;color:#2B7FFF;border:2px solid #2B7FFF}
@@ -27,7 +31,7 @@ input[type=search],input[type=text]{width:100%;padding:11px 12px;border:1.5px so
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 4px;border-bottom:1px solid #e3edf9;text-align:left}
 .badge{background:#06C755;color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
 </style></head><body>
-<header><h1>🍄 ShiBaGPS 蘑菇標注</h1><p>看紅圈裡的蘑菇，選出正確種類。同一種累計 10 票即確認為範本。</p></header>
+<header><h1>🍄 ShiBaGPS 蘑菇標注</h1><p>看紅圈裡的蘑菇，按一個答案就送出。同一種累計 10 票即確認為範本。</p></header>
 <main>
 <div class="card stats">
 <div><b id="stTotal">0</b><span>待標注照片</span></div>
@@ -40,11 +44,11 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 4px;b
 <div class="photoWrap"><img id="photo" alt="待標注蘑菇截圖"><div class="ring" id="ring"></div></div>
 <p class="q" id="qTitle">這是什麼蘑菇？</p>
 <p class="hint" id="qHint"></p>
-<input type="search" id="search" placeholder="🔍 搜尋種類，例如：小紅、水晶、奇異">
-<div id="cats"></div>
+<div class="cands" id="cands"></div>
+<button type="button" class="otherBtn" id="otherBtn">其他種類（全部 36 種）</button>
+<div id="cats" style="display:none"></div>
 <div class="row">
 <button class="btn ghost" id="skipBtn">跳過這張</button>
-<button class="btn" id="submitBtn" disabled>送出答案</button>
 </div>
 </div>
 
@@ -80,15 +84,29 @@ var CATEGORIES = [
 // 照片清單：之後從雲端資料夾下載新截圖、裁切後加進這裡更新網站
 // x,y 為紅圈中心位置（百分比）
 var PHOTOS = [
-{id:"photo-001",src:"photos/photo-001.jpg",x:24,y:83},
-{id:"photo-002",src:"photos/photo-002.jpg",x:62,y:29},
-{id:"photo-003",src:"photos/photo-003.jpg",x:25,y:62},
-{id:"photo-004",src:"photos/photo-004.jpg",x:55,y:56},
-{id:"photo-005",src:"photos/photo-005.jpg",x:35,y:57},
-{id:"photo-006",src:"photos/photo-006.jpg",x:85,y:70},
-{id:"photo-007",src:"photos/photo-007.jpg",x:82,y:66},
-{id:"photo-008",src:"photos/photo-008.jpg",x:44,y:58}
+{id:"photo-001",src:"photos/photo-001.jpg",x:24,y:83,candidates:["小紅蘑菇","小紫蘑菇","一般紫蘑菇","一般水蘑菇"]},
+{id:"photo-002",src:"photos/photo-002.jpg",x:62,y:29,candidates:["小黃蘑菇","一般紅蘑菇","小紅蘑菇","小粉紅蘑菇"]},
+{id:"photo-003",src:"photos/photo-003.jpg",x:25,y:62,candidates:["小藍蘑菇","一般冰藍蘑菇","一般水蘑菇","小冰藍蘑菇"]},
+{id:"photo-004",src:"photos/photo-004.jpg",x:55,y:56,candidates:["大水蘑菇","一般冰藍蘑菇","一般水蘑菇","一般電蘑菇"]},
+{id:"photo-005",src:"photos/photo-005.jpg",x:35,y:57,candidates:["一般白蘑菇","巨大活動蘑菇","一般活動蘑菇","一般毒蘑菇"]},
+{id:"photo-006",src:"photos/photo-006.jpg",x:85,y:70,candidates:["一般活動蘑菇","一般白蘑菇","大白蘑菇","一般毒蘑菇"]},
+{id:"photo-007",src:"photos/photo-007.jpg",x:82,y:66,candidates:["一般粉紅蘑菇","一般活動蘑菇","一般白蘑菇","巨大活動蘑菇"]},
+{id:"photo-008",src:"photos/photo-008.jpg",x:44,y:58,candidates:["大水晶蘑菇","一般冰藍蘑菇","一般水晶蘑菇","大冰藍蘑菇"]}
 ];
+function allSpecies(){var a=[];CATEGORIES.forEach(function(c){a=a.concat(c.items);});return a;}
+function candidatesFor(photo){
+var all=allSpecies();
+if(photo&&photo.candidates&&photo.candidates.length){
+var valid=photo.candidates.filter(function(s){return all.indexOf(s)>=0;});
+if(valid.length>=2)return valid.slice(0,4);
+}
+// 沒有預填 candidates：依照片 id 穩定產生 4 個候選（用戶也可用「其他種類」選全部 36 種）
+var seed=0,id=(photo&&photo.id)||"";
+for(var i=0;i<id.length;i++)seed=(seed*31+id.charCodeAt(i))>>>0;
+var pool=all.slice(),out=[];
+for(var j=0;j<4&&pool.length;j++){seed=(seed*1103515245+12345)>>>0;out.push(pool.splice(seed%pool.length,1)[0]);}
+return out;
+}
 function tally(votes){ // votes:[{photoId,species,deviceId}]
 var seen={},out={};
 votes.forEach(function(v){
@@ -106,7 +124,7 @@ var t=tally(votes),out=[];
 PHOTOS.forEach(function(p){var s=summarize(p.id,t[p.id]);if(s.confirmed)out.push({photoId:p.id,species:s.topSpecies,votes:s.topVotes,totalVotes:s.totalVotes});});
 return out;
 }
-if(typeof module!=="undefined")module.exports={CONSENSUS:CONSENSUS,CATEGORIES:CATEGORIES,PHOTOS:PHOTOS,tally:tally,summarize:summarize,confirmedList:confirmedList};
+if(typeof module!=="undefined")module.exports={CONSENSUS:CONSENSUS,CATEGORIES:CATEGORIES,PHOTOS:PHOTOS,tally:tally,summarize:summarize,confirmedList:confirmedList,allSpecies:allSpecies,candidatesFor:candidatesFor};
 </script>
 
 <script>
@@ -129,18 +147,21 @@ if(summarize(p.id,t[p.id]).confirmed)continue;
 return p;
 } return null;
 }
-function renderCats(filter){
+function renderOptions(p){
+var candHtml="";
+if(p){
+candidatesFor(p).forEach(function(s){candHtml+='<button type="button" class="cand" data-s="'+s+'">'+s+'</button>';});
+}
+$("cands").innerHTML=candHtml;
 var html="";
-CATEGORIES.forEach(function(c,ci){
-var items=c.items.filter(function(s){return!filter||s.indexOf(filter)>=0;});
-if(!items.length)return;
-html+='<div class="cat'+(filter||ci===0?" open":"")+'"><button type="button" onclick="this.parentNode.classList.toggle(\'open\')"></button><div class="opts">';
-items.forEach(function(s){html+='<button type="button" class="opt'+(selected===s?" sel":"")+'" data-s="'+s+'">'+s+'</button>';});
-html+="</div></div>";
+CATEGORIES.forEach(function(c){
+html+='<p class="catName">'+c.name+'</p><div class="opts">';
+c.items.forEach(function(s){html+='<button type="button" class="opt" data-s="'+s+'">'+s+'</button>';});
+html+="</div>";
 });
-$("cats").innerHTML=html||'<p class="small">找不到符合的種類</p>';
-Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){
-b.onclick=function(){selected=b.dataset.s;renderCats($("search").value.trim());$("submitBtn").disabled=false;};
+$("cats").innerHTML=html;
+Array.prototype.forEach.call(document.querySelectorAll(".cand,.opt"),function(b){
+b.onclick=function(){b.classList.add("sel");submitVote(b.dataset.s);};
 });
 }
 function render(){
@@ -155,34 +176,35 @@ $("photo").src=p.src;$("ring").style.left=p.x+"%";$("ring").style.top=p.y+"%";$(
 var s=summarize(p.id,t[p.id]);
 $("qTitle").textContent="這是什麼蘑菇？（"+p.id+"）";
 $("qHint").textContent=s.totalVotes?("目前最高票："+s.topSpecies+" "+s.topVotes+" 票，滿 "+CONSENSUS+" 票確認"):"還沒有人標注這張，你是第一個！";
-$("submitBtn").disabled=!selected;$("skipBtn").disabled=false;
+$("skipBtn").disabled=false;$("otherBtn").style.display="block";
 }else{
 $("photo").removeAttribute("src");$("ring").style.display="none";
 $("qTitle").textContent="🎉 目前照片都標注完了";
 $("qHint").textContent="新截圖加入後會再出現，謝謝你的幫忙！";
-$("submitBtn").disabled=true;$("skipBtn").disabled=true;
+$("skipBtn").disabled=true;$("otherBtn").style.display="none";$("cats").style.display="none";
 }
 var rows=PHOTOS.map(function(ph){
 var s=summarize(ph.id,t[ph.id]);
 return "<tr><td>"+ph.id+"</td><td>"+(s.topSpecies||"—")+"</td><td>"+s.topVotes+" / "+CONSENSUS+" 票</td><td>"+(s.confirmed?'<span class="badge">已確認</span>':"標注中")+"</td></tr>";
 }).join("");
 $("board").innerHTML="<table><tr><th>照片</th><th>最高票種類</th><th>票數</th><th>狀態</th></tr>"+rows+"</table>";
-renderCats($("search").value.trim());
+renderOptions(p);
 }
-$("search").oninput=function(){renderCats(this.value.trim());};
-$("skipBtn").onclick=function(){var p=current();if(p){skipped[p.id]=1;selected=null;render();}};
-$("submitBtn").onclick=function(){
-var p=current();if(!p||!selected)return;
-var vote={photoId:p.id,species:selected,deviceId:deviceId,time:new Date().toISOString()};
+$("otherBtn").onclick=function(){var c=$("cats");var open=c.style.display!=="none";c.style.display=open?"none":"block";this.textContent=open?"其他種類（全部 36 種）":"收起其他種類";};
+$("skipBtn").onclick=function(){var p=current();if(p){skipped[p.id]=1;selected=null;$("cats").style.display="none";$("otherBtn").textContent="其他種類（全部 36 種）";render();}};
+function submitVote(species){
+var p=current();if(!p||!species)return;
+selected=species;
+var vote={photoId:p.id,species:species,deviceId:deviceId,time:new Date().toISOString()};
 if(scriptUrl){
 fetch(scriptUrl,{method:"POST",body:JSON.stringify(vote)}).then(function(r){return r.json();}).then(function(res){
-if(res.ok){toast("已送出："+selected);selected=null;loadCloud();}
+if(res.ok){toast("已送出："+species);selected=null;$("cats").style.display="none";loadCloud();}
 else toast(res.error||"送出失敗");
 }).catch(function(){toast("連線失敗，請檢查 Apps Script 網址");});
 }else{
 if(localVotes.some(function(v){return v.photoId===p.id&&v.deviceId===deviceId;})){toast("這張你已經投過了");return;}
 localVotes.push(vote);localStorage.setItem("ml_votes",JSON.stringify(localVotes));
-toast("已送出（本機模式）："+selected);selected=null;render();
+toast("已送出（本機模式）："+species);selected=null;$("cats").style.display="none";render();
 }
 };
 $("exportBtn").onclick=function(){
