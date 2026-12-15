@@ -31,7 +31,7 @@ input[type=text]{width:100%;padding:11px 12px;border:1.5px solid #bcd4f2;border-
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 4px;border-bottom:1px solid #e3edf9;text-align:left}
 .badge{background:#06C755;color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
 </style></head><body>
-<header><h1>🍄 ShiBaGPS 蘑菇標注</h1><p>看紅圈裡的蘑菇，按一個答案就送出。同一種累計 10 票即確認為範本。</p></header>
+<header><h1>🍄 ShiBaGPS 蘑菇標注</h1><p>看紅圈裡的蘑菇，按一個答案就送出。同一種累計 10 票即確認為範本。題目順序隨機打散，同場景照片不會相鄰。</p></header>
 <main>
 <div class="card stats">
 <div><b id="stTotal">0</b><span>待標注照片</span></div>
@@ -84,127 +84,127 @@ var CATEGORIES = [
 {name:"活動蘑菇",items:["一般活動蘑菇","巨大活動蘑菇"]}
 ];
 // 照片清單：之後從雲端資料夾下載新截圖、裁切後加進這裡更新網站
-// x,y 為紅圈中心位置（百分比，逐張目視核對蘑菇中心後裁切放大、遮住種類標籤，檔名加 -v7 破除快取；v7 新增雲端 batch2 75 張 photo-045~119）；d 為紅圈直徑（照片寬百分比）
+// x,y 為紅圈中心位置（百分比，逐張目視核對蘑菇中心後裁切放大、遮住種類標籤，檔名加 -v8 破除快取；v8 出題順序依裝置 seed 打散、同場景 scene 配對間隔至少10題）；d 為紅圈直徑（照片寬百分比）
 var PHOTOS = [
-{id:"photo-001",src:"photos/photo-001-v7.jpg",x:39.3,y:49.2,d:24,candidates:["小紅蘑菇","小紫蘑菇","一般紫蘑菇","一般水蘑菇"]},
-{id:"photo-002",src:"photos/photo-002-v7.jpg",x:50.2,y:45.2,d:24,candidates:["小黃蘑菇","一般紅蘑菇","小紅蘑菇","小粉紅蘑菇"]},
-{id:"photo-003",src:"photos/photo-003-v7.jpg",x:40.9,y:45.1,d:24,candidates:["小藍蘑菇","一般冰藍蘑菇","一般水蘑菇","小冰藍蘑菇"]},
-{id:"photo-004",src:"photos/photo-004-v7.jpg",x:50.1,y:45.1,d:30,candidates:["大水蘑菇","一般冰藍蘑菇","一般水蘑菇","一般電蘑菇"]},
-{id:"photo-005",src:"photos/photo-005-v7.jpg",x:50.0,y:45.0,d:34,candidates:["一般白蘑菇","巨大活動蘑菇","一般活動蘑菇","一般毒蘑菇"]},
-{id:"photo-006",src:"photos/photo-006-v7.jpg",x:78.7,y:45.1,d:34,candidates:["一般活動蘑菇","一般白蘑菇","大白蘑菇","一般毒蘑菇"]},
-{id:"photo-007",src:"photos/photo-007-v7.jpg",x:75.5,y:45.1,d:34,candidates:["一般粉紅蘑菇","一般活動蘑菇","一般白蘑菇","巨大活動蘑菇"]},
-{id:"photo-008",src:"photos/photo-008-v7.jpg",x:50.1,y:45.1,d:28,candidates:["大水晶蘑菇","一般冰藍蘑菇","一般水晶蘑菇","大冰藍蘑菇"]},
-{id:"photo-009",src:"photos/photo-009-v7.jpg",x:50.2,y:45.1,d:32,candidates:["大冰藍蘑菇","一般水晶蘑菇","大水晶蘑菇","一般冰藍蘑菇"]},
-{id:"photo-010",src:"photos/photo-010-v7.jpg",x:72.2,y:45.1,d:24,candidates:["小冰藍蘑菇","一般藍蘑菇","小紫蘑菇","小藍蘑菇"]},
-{id:"photo-011",src:"photos/photo-011-v7.jpg",x:50.1,y:45.1,d:24,candidates:["小冰藍蘑菇","小藍蘑菇","一般水蘑菇","一般冰藍蘑菇"]},
-{id:"photo-012",src:"photos/photo-012-v7.jpg",x:50.0,y:45.2,d:30,candidates:["大火蘑菇","一般紅蘑菇","一般火蘑菇","大紅蘑菇"]},
-{id:"photo-013",src:"photos/photo-013-v7.jpg",x:50.1,y:45.1,d:30,candidates:["一般活動蘑菇","一般毒蘑菇","大白蘑菇","一般白蘑菇"]},
-{id:"photo-014",src:"photos/photo-014-v7.jpg",x:50.2,y:45.0,d:24,candidates:["小白蘑菇","小粉紅蘑菇","一般白蘑菇","小灰蘑菇"]},
-{id:"photo-015",src:"photos/photo-015-v7.jpg",x:50.1,y:45.1,d:36,candidates:["一般黃蘑菇","大黃蘑菇","一般電蘑菇","大電蘑菇"]},
-{id:"photo-016",src:"photos/photo-016-v7.jpg",x:50.2,y:45.0,d:30,candidates:["一般電蘑菇","大電蘑菇","一般黃蘑菇","小黃蘑菇"]},
-{id:"photo-017",src:"photos/photo-017-v7.jpg",x:50.1,y:45.1,d:30,candidates:["一般冰藍蘑菇","大水蘑菇","一般水蘑菇","小藍蘑菇"]},
-{id:"photo-018",src:"photos/photo-018-v7.jpg",x:40.9,y:45.1,d:24,candidates:["小藍蘑菇","小冰藍蘑菇","一般水蘑菇","一般冰藍蘑菇"]},
-{id:"photo-019",src:"photos/photo-019-v7.jpg",x:50.0,y:45.1,d:24,candidates:["小粉紅蘑菇","一般紅蘑菇","大紅蘑菇","小紅蘑菇"]},
-{id:"photo-020",src:"photos/photo-020-v7.jpg",x:34.4,y:47.7,d:24,candidates:["小紫蘑菇","一般紫蘑菇","小粉紅蘑菇","大紫蘑菇"]},
-{id:"photo-021",src:"photos/photo-021-v7.jpg",x:50.1,y:45.1,d:32,candidates:["一般白蘑菇","一般活動蘑菇","巨大活動蘑菇","一般毒蘑菇"]},
-{id:"photo-022",src:"photos/photo-022-v7.jpg",x:50.1,y:45.1,d:32,candidates:["巨大活動蘑菇","一般毒蘑菇","一般白蘑菇","一般活動蘑菇"]},
-{id:"photo-023",src:"photos/photo-023-v7.jpg",x:77.1,y:45.1,d:28,candidates:["一般火蘑菇","大火蘑菇","一般紅蘑菇","大紅蘑菇"]},
-{id:"photo-024",src:"photos/photo-024-v7.jpg",x:77.1,y:45.1,d:28,candidates:["大紅蘑菇","一般紅蘑菇","大火蘑菇","一般火蘑菇"]},
-{id:"photo-025",src:"photos/photo-025-v7.jpg",x:50.1,y:45.1,d:26,candidates:["小白蘑菇","一般活動蘑菇","一般白蘑菇","大白蘑菇"]},
-{id:"photo-026",src:"photos/photo-026-v7.jpg",x:50.1,y:45.1,d:26,candidates:["一般白蘑菇","大白蘑菇","小白蘑菇","一般毒蘑菇"]},
-{id:"photo-027",src:"photos/photo-027-v7.jpg",x:50.0,y:45.1,d:26,candidates:["大火蘑菇","一般火蘑菇","一般紅蘑菇","一般活動蘑菇"]},
-{id:"photo-028",src:"photos/photo-028-v7.jpg",x:70.5,y:45.1,d:26,candidates:["一般紅蘑菇","大紅蘑菇","一般活動蘑菇","一般火蘑菇"]},
-{id:"photo-029",src:"photos/photo-029-v7.jpg",x:50.0,y:45.1,d:26,candidates:["一般火蘑菇","一般粉紅蘑菇","大火蘑菇","一般紅蘑菇"]},
-{id:"photo-030",src:"photos/photo-030-v7.jpg",x:50.1,y:45.0,d:22,candidates:["一般紫蘑菇","小粉紅蘑菇","小紫蘑菇","大紫蘑菇"]},
-{id:"photo-031",src:"photos/photo-031-v7.jpg",x:50.1,y:45.0,d:22,candidates:["小紫蘑菇","大紫蘑菇","一般紫蘑菇","小粉紅蘑菇"]},
-{id:"photo-032",src:"photos/photo-032-v7.jpg",x:50.0,y:45.0,d:26,candidates:["大水晶蘑菇","一般冰藍蘑菇","一般水晶蘑菇","大冰藍蘑菇"]},
-{id:"photo-033",src:"photos/photo-033-v7.jpg",x:50.1,y:45.1,d:26,candidates:["一般水晶蘑菇","大冰藍蘑菇","大水晶蘑菇","一般冰藍蘑菇"]},
-{id:"photo-034",src:"photos/photo-034-v7.jpg",x:50.1,y:45.1,d:26,candidates:["小藍蘑菇","一般水蘑菇","大水蘑菇","一般冰藍蘑菇"]},
-{id:"photo-035",src:"photos/photo-035-v7.jpg",x:50.1,y:45.1,d:26,candidates:["一般冰藍蘑菇","大水蘑菇","小藍蘑菇","一般水蘑菇"]},
-{id:"photo-036",src:"photos/photo-036-v7.jpg",x:27.8,y:45.1,d:24,candidates:["一般火蘑菇","一般紅蘑菇","大火蘑菇","一般活動蘑菇"]},
-{id:"photo-037",src:"photos/photo-037-v7.jpg",x:50.1,y:45.1,d:24,candidates:["大紅蘑菇","大火蘑菇","一般火蘑菇","一般紅蘑菇"]},
-{id:"photo-038",src:"photos/photo-038-v7.jpg",x:50.1,y:45.1,d:30,candidates:["一般黃蘑菇","大電蘑菇","一般電蘑菇","大黃蘑菇"]},
-{id:"photo-039",src:"photos/photo-039-v7.jpg",x:60.7,y:45.1,d:24,candidates:["小粉紅蘑菇","一般粉紅蘑菇","大粉紅蘑菇","一般活動蘑菇"]},
-{id:"photo-040",src:"photos/photo-040-v7.jpg",x:50.0,y:45.0,d:24,candidates:["小紫蘑菇","大紫蘑菇","一般紫蘑菇","小粉紅蘑菇"]},
-{id:"photo-041",src:"photos/photo-041-v7.jpg",x:50.0,y:45.1,d:26,candidates:["一般活動蘑菇","一般白蘑菇","巨大活動蘑菇","一般毒蘑菇"]},
-{id:"photo-042",src:"photos/photo-042-v7.jpg",x:50.0,y:45.0,d:24,candidates:["一般紫蘑菇","小粉紅蘑菇","小紫蘑菇","大紫蘑菇"]},
-{id:"photo-043",src:"photos/photo-043-v7.jpg",x:40.9,y:45.1,d:22,candidates:["小冰藍蘑菇","一般藍蘑菇","小藍蘑菇","一般水蘑菇"]},
-{id:"photo-044",src:"photos/photo-044-v7.jpg",x:50.1,y:45.0,d:26,candidates:["大電蘑菇","一般黃蘑菇","小黃蘑菇","一般電蘑菇"]},
-{id:"photo-045",src:"photos/photo-045-v7.jpg",x:50.0,y:45.1,d:32,candidates:["大電蘑菇","大黃蘑菇","小黃蘑菇","一般電蘑菇"]},
-{id:"photo-046",src:"photos/photo-046-v7.jpg",x:50.0,y:45.1,d:32,candidates:["一般電蘑菇","大黃蘑菇","大電蘑菇","一般黃蘑菇"]},
-{id:"photo-047",src:"photos/photo-047-v7.jpg",x:30.4,y:45.1,d:27,candidates:["一般水蘑菇","一般冰藍蘑菇","大水晶蘑菇","一般水晶蘑菇"]},
-{id:"photo-048",src:"photos/photo-048-v7.jpg",x:30.4,y:45.1,d:27,candidates:["大水晶蘑菇","一般水晶蘑菇","大冰藍蘑菇","一般冰藍蘑菇"]},
-{id:"photo-049",src:"photos/photo-049-v7.jpg",x:40.5,y:45.0,d:27,candidates:["一般電蘑菇","大黃蘑菇","小黃蘑菇","一般黃蘑菇"]},
-{id:"photo-050",src:"photos/photo-050-v7.jpg",x:50.1,y:45.0,d:27,candidates:["大毒蘑菇","一般藍蘑菇","一般毒蘑菇","一般白蘑菇"]},
-{id:"photo-051",src:"photos/photo-051-v7.jpg",x:50.1,y:45.0,d:27,candidates:["一般活動蘑菇","大毒蘑菇","一般毒蘑菇","一般藍蘑菇"]},
-{id:"photo-052",src:"photos/photo-052-v7.jpg",x:50.0,y:45.1,d:22,candidates:["大灰蘑菇","小白蘑菇","一般灰蘑菇","小灰蘑菇"]},
-{id:"photo-053",src:"photos/photo-053-v7.jpg",x:50.0,y:45.1,d:22,candidates:["一般白蘑菇","大灰蘑菇","小白蘑菇","小灰蘑菇"]},
-{id:"photo-054",src:"photos/photo-054-v7.jpg",x:50.0,y:45.1,d:32,candidates:["一般粉紅蘑菇","一般紫蘑菇","大紫蘑菇","大粉紅蘑菇"]},
-{id:"photo-055",src:"photos/photo-055-v7.jpg",x:50.0,y:45.1,d:32,candidates:["小紫蘑菇","大紫蘑菇","一般粉紅蘑菇","一般紫蘑菇"]},
-{id:"photo-056",src:"photos/photo-056-v7.jpg",x:50.1,y:45.1,d:32,candidates:["小粉紅蘑菇","大粉紅蘑菇","大紫蘑菇","一般粉紅蘑菇"]},
-{id:"photo-057",src:"photos/photo-057-v7.jpg",x:50.1,y:45.1,d:32,candidates:["小粉紅蘑菇","大紫蘑菇","大粉紅蘑菇","一般活動蘑菇"]},
-{id:"photo-058",src:"photos/photo-058-v7.jpg",x:50.1,y:45.1,d:32,candidates:["一般水蘑菇","一般冰藍蘑菇","大水蘑菇","大藍蘑菇"]},
-{id:"photo-059",src:"photos/photo-059-v7.jpg",x:50.1,y:45.1,d:32,candidates:["大水蘑菇","大藍蘑菇","一般水蘑菇","大冰藍蘑菇"]},
-{id:"photo-060",src:"photos/photo-060-v7.jpg",x:50.1,y:45.0,d:27,candidates:["大黃蘑菇","一般黃蘑菇","小黃蘑菇","一般電蘑菇"]},
-{id:"photo-061",src:"photos/photo-061-v7.jpg",x:50.1,y:45.0,d:27,candidates:["一般電蘑菇","一般黃蘑菇","小黃蘑菇","大電蘑菇"]},
-{id:"photo-062",src:"photos/photo-062-v7.jpg",x:28.7,y:45.1,d:27,candidates:["小藍蘑菇","一般藍蘑菇","大水蘑菇","一般水蘑菇"]},
-{id:"photo-063",src:"photos/photo-063-v7.jpg",x:50.1,y:45.1,d:27,candidates:["大水蘑菇","一般水蘑菇","一般藍蘑菇","一般冰藍蘑菇"]},
-{id:"photo-064",src:"photos/photo-064-v7.jpg",x:50.0,y:45.1,d:27,candidates:["一般冰藍蘑菇","小藍蘑菇","一般水蘑菇","大水蘑菇"]},
-{id:"photo-065",src:"photos/photo-065-v7.jpg",x:50.0,y:45.1,d:27,candidates:["一般水蘑菇","一般冰藍蘑菇","小藍蘑菇","一般藍蘑菇"]},
-{id:"photo-066",src:"photos/photo-066-v7.jpg",x:61.2,y:45.1,d:27,candidates:["大黃蘑菇","一般電蘑菇","大電蘑菇","小黃蘑菇"]},
-{id:"photo-067",src:"photos/photo-067-v7.jpg",x:61.2,y:45.1,d:27,candidates:["大電蘑菇","小黃蘑菇","一般電蘑菇","一般黃蘑菇"]},
-{id:"photo-068",src:"photos/photo-068-v7.jpg",x:50.1,y:45.1,d:27,candidates:["大紅蘑菇","一般火蘑菇","大火蘑菇","一般紅蘑菇"]},
-{id:"photo-069",src:"photos/photo-069-v7.jpg",x:50.1,y:45.0,d:27,candidates:["小粉紅蘑菇","一般紫蘑菇","一般粉紅蘑菇","小紫蘑菇"]},
-{id:"photo-070",src:"photos/photo-070-v7.jpg",x:50.1,y:45.1,d:27,candidates:["一般白蘑菇","小白蘑菇","大灰蘑菇","一般灰蘑菇"]},
-{id:"photo-071",src:"photos/photo-071-v7.jpg",x:54.4,y:45.1,d:27,candidates:["一般火蘑菇","一般活動蘑菇","一般紅蘑菇","大火蘑菇"]},
-{id:"photo-072",src:"photos/photo-072-v7.jpg",x:50.1,y:45.0,d:27,candidates:["小紅蘑菇","一般火蘑菇","一般紅蘑菇","大紅蘑菇"]},
-{id:"photo-073",src:"photos/photo-073-v7.jpg",x:50.1,y:45.0,d:27,candidates:["大火蘑菇","小紅蘑菇","一般紅蘑菇","一般火蘑菇"]},
-{id:"photo-074",src:"photos/photo-074-v7.jpg",x:50.1,y:45.1,d:27,candidates:["一般白蘑菇","一般灰蘑菇","小白蘑菇","大灰蘑菇"]},
-{id:"photo-075",src:"photos/photo-075-v7.jpg",x:50.1,y:45.1,d:28,candidates:["一般毒蘑菇","一般活動蘑菇","一般白蘑菇","巨大活動蘑菇"]},
-{id:"photo-076",src:"photos/photo-076-v7.jpg",x:50.1,y:45.1,d:27,candidates:["一般紅蘑菇","大火蘑菇","一般火蘑菇","大紅蘑菇"]},
-{id:"photo-077",src:"photos/photo-077-v7.jpg",x:50.1,y:45.1,d:27,candidates:["一般藍蘑菇","小藍蘑菇","大水蘑菇","一般水蘑菇"]},
-{id:"photo-078",src:"photos/photo-078-v7.jpg",x:50.1,y:45.1,d:27,candidates:["大火蘑菇","大紅蘑菇","一般火蘑菇","一般活動蘑菇"]},
-{id:"photo-079",src:"photos/photo-079-v7.jpg",x:50.2,y:45.1,d:22,candidates:["大紅蘑菇","一般火蘑菇","一般紅蘑菇","小紅蘑菇"]},
-{id:"photo-080",src:"photos/photo-080-v7.jpg",x:40.5,y:45.1,d:27,candidates:["大水晶蘑菇","一般冰藍蘑菇","大冰藍蘑菇","一般水晶蘑菇"]},
-{id:"photo-081",src:"photos/photo-081-v7.jpg",x:40.5,y:45.1,d:27,candidates:["一般冰藍蘑菇","一般水晶蘑菇","大冰藍蘑菇","一般水蘑菇"]},
-{id:"photo-082",src:"photos/photo-082-v7.jpg",x:50.1,y:45.1,d:27,candidates:["一般粉紅蘑菇","大粉紅蘑菇","一般紫蘑菇","一般活動蘑菇"]},
-{id:"photo-083",src:"photos/photo-083-v7.jpg",x:21.9,y:45.0,d:27,candidates:["一般紅蘑菇","大火蘑菇","一般活動蘑菇","一般火蘑菇"]},
-{id:"photo-084",src:"photos/photo-084-v7.jpg",x:50.1,y:45.1,d:22,candidates:["小灰蘑菇","小白蘑菇","一般白蘑菇","大白蘑菇"]},
-{id:"photo-085",src:"photos/photo-085-v7.jpg",x:50.1,y:45.1,d:22,candidates:["大白蘑菇","小灰蘑菇","一般活動蘑菇","小白蘑菇"]},
-{id:"photo-086",src:"photos/photo-086-v7.jpg",x:50.2,y:45.2,d:22,candidates:["一般藍蘑菇","一般水蘑菇","小藍蘑菇","小冰藍蘑菇"]},
-{id:"photo-087",src:"photos/photo-087-v7.jpg",x:36.3,y:45.0,d:27,candidates:["一般水蘑菇","一般冰藍蘑菇","大水晶蘑菇","一般水晶蘑菇"]},
-{id:"photo-088",src:"photos/photo-088-v7.jpg",x:36.3,y:45.0,d:27,candidates:["一般冰藍蘑菇","大水晶蘑菇","大冰藍蘑菇","一般水晶蘑菇"]},
-{id:"photo-089",src:"photos/photo-089-v7.jpg",x:50.1,y:45.1,d:27,candidates:["一般紅蘑菇","一般火蘑菇","大紅蘑菇","一般活動蘑菇"]},
-{id:"photo-090",src:"photos/photo-090-v7.jpg",x:50.0,y:45.1,d:27,candidates:["大毒蘑菇","一般白蘑菇","一般毒蘑菇","一般藍蘑菇"]},
-{id:"photo-091",src:"photos/photo-091-v7.jpg",x:48.9,y:45.1,d:27,candidates:["小白蘑菇","一般灰蘑菇","大白蘑菇","一般白蘑菇"]},
-{id:"photo-092",src:"photos/photo-092-v7.jpg",x:50.0,y:45.0,d:22,candidates:["一般黃蘑菇","小黃蘑菇","一般電蘑菇","大黃蘑菇"]},
-{id:"photo-093",src:"photos/photo-093-v7.jpg",x:50.0,y:45.0,d:22,candidates:["一般電蘑菇","小黃蘑菇","大黃蘑菇","小白蘑菇"]},
-{id:"photo-094",src:"photos/photo-094-v7.jpg",x:23.6,y:45.0,d:27,candidates:["一般火蘑菇","一般活動蘑菇","大火蘑菇","大紅蘑菇"]},
-{id:"photo-095",src:"photos/photo-095-v7.jpg",x:47.2,y:45.0,d:28,candidates:["巨大活動蘑菇","一般白蘑菇","一般活動蘑菇","一般毒蘑菇"]},
-{id:"photo-096",src:"photos/photo-096-v7.jpg",x:47.2,y:45.0,d:28,candidates:["一般活動蘑菇","巨大活動蘑菇","一般白蘑菇","大白蘑菇"]},
-{id:"photo-097",src:"photos/photo-097-v7.jpg",x:50.1,y:45.1,d:27,candidates:["大黃蘑菇","小黃蘑菇","一般電蘑菇","一般黃蘑菇"]},
-{id:"photo-098",src:"photos/photo-098-v7.jpg",x:50.1,y:45.1,d:22,candidates:["一般白蘑菇","一般灰蘑菇","小白蘑菇","小灰蘑菇"]},
-{id:"photo-099",src:"photos/photo-099-v7.jpg",x:50.0,y:45.0,d:27,candidates:["大水蘑菇","一般藍蘑菇","一般水蘑菇","一般冰藍蘑菇"]},
-{id:"photo-100",src:"photos/photo-100-v7.jpg",x:50.0,y:45.0,d:27,candidates:["大水蘑菇","小藍蘑菇","一般水蘑菇","一般冰藍蘑菇"]},
-{id:"photo-101",src:"photos/photo-101-v7.jpg",x:50.1,y:45.1,d:27,candidates:["大紅蘑菇","一般活動蘑菇","一般紅蘑菇","一般火蘑菇"]},
-{id:"photo-102",src:"photos/photo-102-v7.jpg",x:50.1,y:45.0,d:27,candidates:["一般紅蘑菇","大紅蘑菇","大火蘑菇","一般火蘑菇"]},
-{id:"photo-103",src:"photos/photo-103-v7.jpg",x:50.1,y:45.1,d:28,candidates:["一般毒蘑菇","巨大活動蘑菇","一般白蘑菇","一般活動蘑菇"]},
-{id:"photo-104",src:"photos/photo-104-v7.jpg",x:50.1,y:45.1,d:28,candidates:["大白蘑菇","巨大活動蘑菇","一般白蘑菇","一般活動蘑菇"]},
-{id:"photo-105",src:"photos/photo-105-v7.jpg",x:50.0,y:45.0,d:27,candidates:["小白蘑菇","一般白蘑菇","一般活動蘑菇","一般灰蘑菇"]},
-{id:"photo-106",src:"photos/photo-106-v7.jpg",x:25.9,y:45.1,d:22,candidates:["小冰藍蘑菇","小藍蘑菇","一般水晶蘑菇","一般冰藍蘑菇"]},
-{id:"photo-107",src:"photos/photo-107-v7.jpg",x:25.6,y:45.1,d:32,candidates:["一般白蘑菇","大灰蘑菇","一般灰蘑菇","小灰蘑菇"]},
-{id:"photo-108",src:"photos/photo-108-v7.jpg",x:50.1,y:45.0,d:27,candidates:["大毒蘑菇","一般毒蘑菇","一般白蘑菇","一般活動蘑菇"]},
-{id:"photo-109",src:"photos/photo-109-v7.jpg",x:25.6,y:45.1,d:32,candidates:["一般白蘑菇","大灰蘑菇","大白蘑菇","小灰蘑菇"]},
-{id:"photo-110",src:"photos/photo-110-v7.jpg",x:62.9,y:45.1,d:27,candidates:["大電蘑菇","大黃蘑菇","小黃蘑菇","一般電蘑菇"]},
-{id:"photo-111",src:"photos/photo-111-v7.jpg",x:62.9,y:45.1,d:27,candidates:["一般電蘑菇","一般黃蘑菇","大電蘑菇","小黃蘑菇"]},
-{id:"photo-112",src:"photos/photo-112-v7.jpg",x:51.1,y:45.1,d:27,candidates:["大水蘑菇","小藍蘑菇","一般冰藍蘑菇","一般水蘑菇"]},
-{id:"photo-113",src:"photos/photo-113-v7.jpg",x:59.5,y:45.1,d:27,candidates:["一般火蘑菇","大紅蘑菇","一般紅蘑菇","一般活動蘑菇"]},
-{id:"photo-114",src:"photos/photo-114-v7.jpg",x:50.1,y:45.1,d:27,candidates:["大電蘑菇","大黃蘑菇","小黃蘑菇","一般電蘑菇"]},
-{id:"photo-115",src:"photos/photo-115-v7.jpg",x:50.1,y:45.1,d:27,candidates:["大電蘑菇","小黃蘑菇","一般電蘑菇","一般黃蘑菇"]},
-{id:"photo-116",src:"photos/photo-116-v7.jpg",x:50.0,y:45.0,d:32,candidates:["大紫蘑菇","小紫蘑菇","一般紫蘑菇","大粉紅蘑菇"]},
-{id:"photo-117",src:"photos/photo-117-v7.jpg",x:50.0,y:45.0,d:32,candidates:["一般粉紅蘑菇","大粉紅蘑菇","小紫蘑菇","大紫蘑菇"]},
-{id:"photo-118",src:"photos/photo-118-v7.jpg",x:50.1,y:45.1,d:28,candidates:["大白蘑菇","一般活動蘑菇","巨大活動蘑菇","一般毒蘑菇"]},
-{id:"photo-119",src:"photos/photo-119-v7.jpg",x:45.6,y:45.1,d:27,candidates:["大紅蘑菇","一般紅蘑菇","大火蘑菇","小紅蘑菇"]}
+{id:"photo-001",src:"photos/photo-001-v8.jpg",scene:"scene-001",x:39.3,y:49.2,d:24,candidates:["小紅蘑菇","小紫蘑菇","一般紫蘑菇","一般水蘑菇"]},
+{id:"photo-002",src:"photos/photo-002-v8.jpg",scene:"scene-002",x:50.2,y:45.2,d:24,candidates:["小黃蘑菇","一般紅蘑菇","小紅蘑菇","小粉紅蘑菇"]},
+{id:"photo-003",src:"photos/photo-003-v8.jpg",scene:"scene-003",x:40.9,y:45.1,d:24,candidates:["小藍蘑菇","一般冰藍蘑菇","一般水蘑菇","小冰藍蘑菇"]},
+{id:"photo-004",src:"photos/photo-004-v8.jpg",scene:"scene-004",x:50.1,y:45.1,d:30,candidates:["大水蘑菇","一般冰藍蘑菇","一般水蘑菇","一般電蘑菇"]},
+{id:"photo-005",src:"photos/photo-005-v8.jpg",scene:"scene-005",x:50.0,y:45.0,d:34,candidates:["一般白蘑菇","巨大活動蘑菇","一般活動蘑菇","一般毒蘑菇"]},
+{id:"photo-006",src:"photos/photo-006-v8.jpg",scene:"scene-005",x:78.7,y:45.1,d:34,candidates:["一般活動蘑菇","一般白蘑菇","大白蘑菇","一般毒蘑菇"]},
+{id:"photo-007",src:"photos/photo-007-v8.jpg",scene:"scene-005",x:75.5,y:45.1,d:34,candidates:["一般粉紅蘑菇","一般活動蘑菇","一般白蘑菇","巨大活動蘑菇"]},
+{id:"photo-008",src:"photos/photo-008-v8.jpg",scene:"scene-008",x:50.1,y:45.1,d:28,candidates:["大水晶蘑菇","一般冰藍蘑菇","一般水晶蘑菇","大冰藍蘑菇"]},
+{id:"photo-009",src:"photos/photo-009-v8.jpg",scene:"scene-008",x:50.2,y:45.1,d:32,candidates:["大冰藍蘑菇","一般水晶蘑菇","大水晶蘑菇","一般冰藍蘑菇"]},
+{id:"photo-010",src:"photos/photo-010-v8.jpg",scene:"scene-010",x:72.2,y:45.1,d:24,candidates:["小冰藍蘑菇","一般藍蘑菇","小紫蘑菇","小藍蘑菇"]},
+{id:"photo-011",src:"photos/photo-011-v8.jpg",scene:"scene-005",x:50.1,y:45.1,d:24,candidates:["小冰藍蘑菇","小藍蘑菇","一般水蘑菇","一般冰藍蘑菇"]},
+{id:"photo-012",src:"photos/photo-012-v8.jpg",scene:"scene-012",x:50.0,y:45.2,d:30,candidates:["大火蘑菇","一般紅蘑菇","一般火蘑菇","大紅蘑菇"]},
+{id:"photo-013",src:"photos/photo-013-v8.jpg",scene:"scene-013",x:50.1,y:45.1,d:30,candidates:["一般活動蘑菇","一般毒蘑菇","大白蘑菇","一般白蘑菇"]},
+{id:"photo-014",src:"photos/photo-014-v8.jpg",scene:"scene-014",x:50.2,y:45.0,d:24,candidates:["小白蘑菇","小粉紅蘑菇","一般白蘑菇","小灰蘑菇"]},
+{id:"photo-015",src:"photos/photo-015-v8.jpg",scene:"scene-015",x:50.1,y:45.1,d:36,candidates:["一般黃蘑菇","大黃蘑菇","一般電蘑菇","大電蘑菇"]},
+{id:"photo-016",src:"photos/photo-016-v8.jpg",scene:"scene-016",x:50.2,y:45.0,d:30,candidates:["一般電蘑菇","大電蘑菇","一般黃蘑菇","小黃蘑菇"]},
+{id:"photo-017",src:"photos/photo-017-v8.jpg",scene:"scene-004",x:50.1,y:45.1,d:30,candidates:["一般冰藍蘑菇","大水蘑菇","一般水蘑菇","小藍蘑菇"]},
+{id:"photo-018",src:"photos/photo-018-v8.jpg",scene:"scene-003",x:40.9,y:45.1,d:24,candidates:["小藍蘑菇","小冰藍蘑菇","一般水蘑菇","一般冰藍蘑菇"]},
+{id:"photo-019",src:"photos/photo-019-v8.jpg",scene:"scene-002",x:50.0,y:45.1,d:24,candidates:["小粉紅蘑菇","一般紅蘑菇","大紅蘑菇","小紅蘑菇"]},
+{id:"photo-020",src:"photos/photo-020-v8.jpg",scene:"scene-001",x:34.4,y:47.7,d:24,candidates:["小紫蘑菇","一般紫蘑菇","小粉紅蘑菇","大紫蘑菇"]},
+{id:"photo-021",src:"photos/photo-021-v8.jpg",scene:"scene-005",x:50.1,y:45.1,d:32,candidates:["一般白蘑菇","一般活動蘑菇","巨大活動蘑菇","一般毒蘑菇"]},
+{id:"photo-022",src:"photos/photo-022-v8.jpg",scene:"scene-005",x:50.1,y:45.1,d:32,candidates:["巨大活動蘑菇","一般毒蘑菇","一般白蘑菇","一般活動蘑菇"]},
+{id:"photo-023",src:"photos/photo-023-v8.jpg",scene:"scene-012",x:77.1,y:45.1,d:28,candidates:["一般火蘑菇","大火蘑菇","一般紅蘑菇","大紅蘑菇"]},
+{id:"photo-024",src:"photos/photo-024-v8.jpg",scene:"scene-012",x:77.1,y:45.1,d:28,candidates:["大紅蘑菇","一般紅蘑菇","大火蘑菇","一般火蘑菇"]},
+{id:"photo-025",src:"photos/photo-025-v8.jpg",scene:"scene-014",x:50.1,y:45.1,d:26,candidates:["小白蘑菇","一般活動蘑菇","一般白蘑菇","大白蘑菇"]},
+{id:"photo-026",src:"photos/photo-026-v8.jpg",scene:"scene-014",x:50.1,y:45.1,d:26,candidates:["一般白蘑菇","大白蘑菇","小白蘑菇","一般毒蘑菇"]},
+{id:"photo-027",src:"photos/photo-027-v8.jpg",scene:"scene-027",x:50.0,y:45.1,d:26,candidates:["大火蘑菇","一般火蘑菇","一般紅蘑菇","一般活動蘑菇"]},
+{id:"photo-028",src:"photos/photo-028-v8.jpg",scene:"scene-028",x:70.5,y:45.1,d:26,candidates:["一般紅蘑菇","大紅蘑菇","一般活動蘑菇","一般火蘑菇"]},
+{id:"photo-029",src:"photos/photo-029-v8.jpg",scene:"scene-029",x:50.0,y:45.1,d:26,candidates:["一般火蘑菇","一般粉紅蘑菇","大火蘑菇","一般紅蘑菇"]},
+{id:"photo-030",src:"photos/photo-030-v8.jpg",scene:"scene-030",x:50.1,y:45.0,d:22,candidates:["一般紫蘑菇","小粉紅蘑菇","小紫蘑菇","大紫蘑菇"]},
+{id:"photo-031",src:"photos/photo-031-v8.jpg",scene:"scene-030",x:50.1,y:45.0,d:22,candidates:["小紫蘑菇","大紫蘑菇","一般紫蘑菇","小粉紅蘑菇"]},
+{id:"photo-032",src:"photos/photo-032-v8.jpg",scene:"scene-032",x:50.0,y:45.0,d:26,candidates:["大水晶蘑菇","一般冰藍蘑菇","一般水晶蘑菇","大冰藍蘑菇"]},
+{id:"photo-033",src:"photos/photo-033-v8.jpg",scene:"scene-032",x:50.1,y:45.1,d:26,candidates:["一般水晶蘑菇","大冰藍蘑菇","大水晶蘑菇","一般冰藍蘑菇"]},
+{id:"photo-034",src:"photos/photo-034-v8.jpg",scene:"scene-034",x:50.1,y:45.1,d:26,candidates:["小藍蘑菇","一般水蘑菇","大水蘑菇","一般冰藍蘑菇"]},
+{id:"photo-035",src:"photos/photo-035-v8.jpg",scene:"scene-034",x:50.1,y:45.1,d:26,candidates:["一般冰藍蘑菇","大水蘑菇","小藍蘑菇","一般水蘑菇"]},
+{id:"photo-036",src:"photos/photo-036-v8.jpg",scene:"scene-034",x:27.8,y:45.1,d:24,candidates:["一般火蘑菇","一般紅蘑菇","大火蘑菇","一般活動蘑菇"]},
+{id:"photo-037",src:"photos/photo-037-v8.jpg",scene:"scene-034",x:50.1,y:45.1,d:24,candidates:["大紅蘑菇","大火蘑菇","一般火蘑菇","一般紅蘑菇"]},
+{id:"photo-038",src:"photos/photo-038-v8.jpg",scene:"scene-015",x:50.1,y:45.1,d:30,candidates:["一般黃蘑菇","大電蘑菇","一般電蘑菇","大黃蘑菇"]},
+{id:"photo-039",src:"photos/photo-039-v8.jpg",scene:"scene-039",x:60.7,y:45.1,d:24,candidates:["小粉紅蘑菇","一般粉紅蘑菇","大粉紅蘑菇","一般活動蘑菇"]},
+{id:"photo-040",src:"photos/photo-040-v8.jpg",scene:"scene-040",x:50.0,y:45.0,d:24,candidates:["小紫蘑菇","大紫蘑菇","一般紫蘑菇","小粉紅蘑菇"]},
+{id:"photo-041",src:"photos/photo-041-v8.jpg",scene:"scene-013",x:50.0,y:45.1,d:26,candidates:["一般活動蘑菇","一般白蘑菇","巨大活動蘑菇","一般毒蘑菇"]},
+{id:"photo-042",src:"photos/photo-042-v8.jpg",scene:"scene-042",x:50.0,y:45.0,d:24,candidates:["一般紫蘑菇","小粉紅蘑菇","小紫蘑菇","大紫蘑菇"]},
+{id:"photo-043",src:"photos/photo-043-v8.jpg",scene:"scene-010",x:40.9,y:45.1,d:22,candidates:["小冰藍蘑菇","一般藍蘑菇","小藍蘑菇","一般水蘑菇"]},
+{id:"photo-044",src:"photos/photo-044-v8.jpg",scene:"scene-016",x:50.1,y:45.0,d:26,candidates:["大電蘑菇","一般黃蘑菇","小黃蘑菇","一般電蘑菇"]},
+{id:"photo-045",src:"photos/photo-045-v8.jpg",scene:"scene-045",x:50.0,y:45.1,d:32,candidates:["大電蘑菇","大黃蘑菇","小黃蘑菇","一般電蘑菇"]},
+{id:"photo-046",src:"photos/photo-046-v8.jpg",scene:"scene-045",x:50.0,y:45.1,d:32,candidates:["一般電蘑菇","大黃蘑菇","大電蘑菇","一般黃蘑菇"]},
+{id:"photo-047",src:"photos/photo-047-v8.jpg",scene:"scene-047",x:30.4,y:45.1,d:27,candidates:["一般水蘑菇","一般冰藍蘑菇","大水晶蘑菇","一般水晶蘑菇"]},
+{id:"photo-048",src:"photos/photo-048-v8.jpg",scene:"scene-047",x:30.4,y:45.1,d:27,candidates:["大水晶蘑菇","一般水晶蘑菇","大冰藍蘑菇","一般冰藍蘑菇"]},
+{id:"photo-049",src:"photos/photo-049-v8.jpg",scene:"scene-049",x:40.5,y:45.0,d:27,candidates:["一般電蘑菇","大黃蘑菇","小黃蘑菇","一般黃蘑菇"]},
+{id:"photo-050",src:"photos/photo-050-v8.jpg",scene:"scene-050",x:50.1,y:45.0,d:27,candidates:["大毒蘑菇","一般藍蘑菇","一般毒蘑菇","一般白蘑菇"]},
+{id:"photo-051",src:"photos/photo-051-v8.jpg",scene:"scene-050",x:50.1,y:45.0,d:27,candidates:["一般活動蘑菇","大毒蘑菇","一般毒蘑菇","一般藍蘑菇"]},
+{id:"photo-052",src:"photos/photo-052-v8.jpg",scene:"scene-034",x:50.0,y:45.1,d:22,candidates:["大灰蘑菇","小白蘑菇","一般灰蘑菇","小灰蘑菇"]},
+{id:"photo-053",src:"photos/photo-053-v8.jpg",scene:"scene-034",x:50.0,y:45.1,d:22,candidates:["一般白蘑菇","大灰蘑菇","小白蘑菇","小灰蘑菇"]},
+{id:"photo-054",src:"photos/photo-054-v8.jpg",scene:"scene-054",x:50.0,y:45.1,d:32,candidates:["一般粉紅蘑菇","一般紫蘑菇","大紫蘑菇","大粉紅蘑菇"]},
+{id:"photo-055",src:"photos/photo-055-v8.jpg",scene:"scene-054",x:50.0,y:45.1,d:32,candidates:["小紫蘑菇","大紫蘑菇","一般粉紅蘑菇","一般紫蘑菇"]},
+{id:"photo-056",src:"photos/photo-056-v8.jpg",scene:"scene-056",x:50.1,y:45.1,d:32,candidates:["小粉紅蘑菇","大粉紅蘑菇","大紫蘑菇","一般粉紅蘑菇"]},
+{id:"photo-057",src:"photos/photo-057-v8.jpg",scene:"scene-056",x:50.1,y:45.1,d:32,candidates:["小粉紅蘑菇","大紫蘑菇","大粉紅蘑菇","一般活動蘑菇"]},
+{id:"photo-058",src:"photos/photo-058-v8.jpg",scene:"scene-058",x:50.1,y:45.1,d:32,candidates:["一般水蘑菇","一般冰藍蘑菇","大水蘑菇","大藍蘑菇"]},
+{id:"photo-059",src:"photos/photo-059-v8.jpg",scene:"scene-058",x:50.1,y:45.1,d:32,candidates:["大水蘑菇","大藍蘑菇","一般水蘑菇","大冰藍蘑菇"]},
+{id:"photo-060",src:"photos/photo-060-v8.jpg",scene:"scene-060",x:50.1,y:45.0,d:27,candidates:["大黃蘑菇","一般黃蘑菇","小黃蘑菇","一般電蘑菇"]},
+{id:"photo-061",src:"photos/photo-061-v8.jpg",scene:"scene-060",x:50.1,y:45.0,d:27,candidates:["一般電蘑菇","一般黃蘑菇","小黃蘑菇","大電蘑菇"]},
+{id:"photo-062",src:"photos/photo-062-v8.jpg",scene:"scene-062",x:28.7,y:45.1,d:27,candidates:["小藍蘑菇","一般藍蘑菇","大水蘑菇","一般水蘑菇"]},
+{id:"photo-063",src:"photos/photo-063-v8.jpg",scene:"scene-063",x:50.1,y:45.1,d:27,candidates:["大水蘑菇","一般水蘑菇","一般藍蘑菇","一般冰藍蘑菇"]},
+{id:"photo-064",src:"photos/photo-064-v8.jpg",scene:"scene-064",x:50.0,y:45.1,d:27,candidates:["一般冰藍蘑菇","小藍蘑菇","一般水蘑菇","大水蘑菇"]},
+{id:"photo-065",src:"photos/photo-065-v8.jpg",scene:"scene-064",x:50.0,y:45.1,d:27,candidates:["一般水蘑菇","一般冰藍蘑菇","小藍蘑菇","一般藍蘑菇"]},
+{id:"photo-066",src:"photos/photo-066-v8.jpg",scene:"scene-066",x:61.2,y:45.1,d:27,candidates:["大黃蘑菇","一般電蘑菇","大電蘑菇","小黃蘑菇"]},
+{id:"photo-067",src:"photos/photo-067-v8.jpg",scene:"scene-066",x:61.2,y:45.1,d:27,candidates:["大電蘑菇","小黃蘑菇","一般電蘑菇","一般黃蘑菇"]},
+{id:"photo-068",src:"photos/photo-068-v8.jpg",scene:"scene-068",x:50.1,y:45.1,d:27,candidates:["大紅蘑菇","一般火蘑菇","大火蘑菇","一般紅蘑菇"]},
+{id:"photo-069",src:"photos/photo-069-v8.jpg",scene:"scene-069",x:50.1,y:45.0,d:27,candidates:["小粉紅蘑菇","一般紫蘑菇","一般粉紅蘑菇","小紫蘑菇"]},
+{id:"photo-070",src:"photos/photo-070-v8.jpg",scene:"scene-070",x:50.1,y:45.1,d:27,candidates:["一般白蘑菇","小白蘑菇","大灰蘑菇","一般灰蘑菇"]},
+{id:"photo-071",src:"photos/photo-071-v8.jpg",scene:"scene-071",x:54.4,y:45.1,d:27,candidates:["一般火蘑菇","一般活動蘑菇","一般紅蘑菇","大火蘑菇"]},
+{id:"photo-072",src:"photos/photo-072-v8.jpg",scene:"scene-072",x:50.1,y:45.0,d:27,candidates:["小紅蘑菇","一般火蘑菇","一般紅蘑菇","大紅蘑菇"]},
+{id:"photo-073",src:"photos/photo-073-v8.jpg",scene:"scene-072",x:50.1,y:45.0,d:27,candidates:["大火蘑菇","小紅蘑菇","一般紅蘑菇","一般火蘑菇"]},
+{id:"photo-074",src:"photos/photo-074-v8.jpg",scene:"scene-074",x:50.1,y:45.1,d:27,candidates:["一般白蘑菇","一般灰蘑菇","小白蘑菇","大灰蘑菇"]},
+{id:"photo-075",src:"photos/photo-075-v8.jpg",scene:"scene-075",x:50.1,y:45.1,d:28,candidates:["一般毒蘑菇","一般活動蘑菇","一般白蘑菇","巨大活動蘑菇"]},
+{id:"photo-076",src:"photos/photo-076-v8.jpg",scene:"scene-076",x:50.1,y:45.1,d:27,candidates:["一般紅蘑菇","大火蘑菇","一般火蘑菇","大紅蘑菇"]},
+{id:"photo-077",src:"photos/photo-077-v8.jpg",scene:"scene-077",x:50.1,y:45.1,d:27,candidates:["一般藍蘑菇","小藍蘑菇","大水蘑菇","一般水蘑菇"]},
+{id:"photo-078",src:"photos/photo-078-v8.jpg",scene:"scene-078",x:50.1,y:45.1,d:27,candidates:["大火蘑菇","大紅蘑菇","一般火蘑菇","一般活動蘑菇"]},
+{id:"photo-079",src:"photos/photo-079-v8.jpg",scene:"scene-079",x:50.2,y:45.1,d:22,candidates:["大紅蘑菇","一般火蘑菇","一般紅蘑菇","小紅蘑菇"]},
+{id:"photo-080",src:"photos/photo-080-v8.jpg",scene:"scene-080",x:40.5,y:45.1,d:27,candidates:["大水晶蘑菇","一般冰藍蘑菇","大冰藍蘑菇","一般水晶蘑菇"]},
+{id:"photo-081",src:"photos/photo-081-v8.jpg",scene:"scene-080",x:40.5,y:45.1,d:27,candidates:["一般冰藍蘑菇","一般水晶蘑菇","大冰藍蘑菇","一般水蘑菇"]},
+{id:"photo-082",src:"photos/photo-082-v8.jpg",scene:"scene-082",x:50.1,y:45.1,d:27,candidates:["一般粉紅蘑菇","大粉紅蘑菇","一般紫蘑菇","一般活動蘑菇"]},
+{id:"photo-083",src:"photos/photo-083-v8.jpg",scene:"scene-083",x:21.9,y:45.0,d:27,candidates:["一般紅蘑菇","大火蘑菇","一般活動蘑菇","一般火蘑菇"]},
+{id:"photo-084",src:"photos/photo-084-v8.jpg",scene:"scene-084",x:50.1,y:45.1,d:22,candidates:["小灰蘑菇","小白蘑菇","一般白蘑菇","大白蘑菇"]},
+{id:"photo-085",src:"photos/photo-085-v8.jpg",scene:"scene-084",x:50.1,y:45.1,d:22,candidates:["大白蘑菇","小灰蘑菇","一般活動蘑菇","小白蘑菇"]},
+{id:"photo-086",src:"photos/photo-086-v8.jpg",scene:"scene-086",x:50.2,y:45.2,d:22,candidates:["一般藍蘑菇","一般水蘑菇","小藍蘑菇","小冰藍蘑菇"]},
+{id:"photo-087",src:"photos/photo-087-v8.jpg",scene:"scene-087",x:36.3,y:45.0,d:27,candidates:["一般水蘑菇","一般冰藍蘑菇","大水晶蘑菇","一般水晶蘑菇"]},
+{id:"photo-088",src:"photos/photo-088-v8.jpg",scene:"scene-087",x:36.3,y:45.0,d:27,candidates:["一般冰藍蘑菇","大水晶蘑菇","大冰藍蘑菇","一般水晶蘑菇"]},
+{id:"photo-089",src:"photos/photo-089-v8.jpg",scene:"scene-089",x:50.1,y:45.1,d:27,candidates:["一般紅蘑菇","一般火蘑菇","大紅蘑菇","一般活動蘑菇"]},
+{id:"photo-090",src:"photos/photo-090-v8.jpg",scene:"scene-090",x:50.0,y:45.1,d:27,candidates:["大毒蘑菇","一般白蘑菇","一般毒蘑菇","一般藍蘑菇"]},
+{id:"photo-091",src:"photos/photo-091-v8.jpg",scene:"scene-091",x:48.9,y:45.1,d:27,candidates:["小白蘑菇","一般灰蘑菇","大白蘑菇","一般白蘑菇"]},
+{id:"photo-092",src:"photos/photo-092-v8.jpg",scene:"scene-092",x:50.0,y:45.0,d:22,candidates:["一般黃蘑菇","小黃蘑菇","一般電蘑菇","大黃蘑菇"]},
+{id:"photo-093",src:"photos/photo-093-v8.jpg",scene:"scene-092",x:50.0,y:45.0,d:22,candidates:["一般電蘑菇","小黃蘑菇","大黃蘑菇","小白蘑菇"]},
+{id:"photo-094",src:"photos/photo-094-v8.jpg",scene:"scene-094",x:23.6,y:45.0,d:27,candidates:["一般火蘑菇","一般活動蘑菇","大火蘑菇","大紅蘑菇"]},
+{id:"photo-095",src:"photos/photo-095-v8.jpg",scene:"scene-095",x:47.2,y:45.0,d:28,candidates:["巨大活動蘑菇","一般白蘑菇","一般活動蘑菇","一般毒蘑菇"]},
+{id:"photo-096",src:"photos/photo-096-v8.jpg",scene:"scene-095",x:47.2,y:45.0,d:28,candidates:["一般活動蘑菇","巨大活動蘑菇","一般白蘑菇","大白蘑菇"]},
+{id:"photo-097",src:"photos/photo-097-v8.jpg",scene:"scene-097",x:50.1,y:45.1,d:27,candidates:["大黃蘑菇","小黃蘑菇","一般電蘑菇","一般黃蘑菇"]},
+{id:"photo-098",src:"photos/photo-098-v8.jpg",scene:"scene-098",x:50.1,y:45.1,d:22,candidates:["一般白蘑菇","一般灰蘑菇","小白蘑菇","小灰蘑菇"]},
+{id:"photo-099",src:"photos/photo-099-v8.jpg",scene:"scene-099",x:50.0,y:45.0,d:27,candidates:["大水蘑菇","一般藍蘑菇","一般水蘑菇","一般冰藍蘑菇"]},
+{id:"photo-100",src:"photos/photo-100-v8.jpg",scene:"scene-099",x:50.0,y:45.0,d:27,candidates:["大水蘑菇","小藍蘑菇","一般水蘑菇","一般冰藍蘑菇"]},
+{id:"photo-101",src:"photos/photo-101-v8.jpg",scene:"scene-101",x:50.1,y:45.1,d:27,candidates:["大紅蘑菇","一般活動蘑菇","一般紅蘑菇","一般火蘑菇"]},
+{id:"photo-102",src:"photos/photo-102-v8.jpg",scene:"scene-102",x:50.1,y:45.0,d:27,candidates:["一般紅蘑菇","大紅蘑菇","大火蘑菇","一般火蘑菇"]},
+{id:"photo-103",src:"photos/photo-103-v8.jpg",scene:"scene-103",x:50.1,y:45.1,d:28,candidates:["一般毒蘑菇","巨大活動蘑菇","一般白蘑菇","一般活動蘑菇"]},
+{id:"photo-104",src:"photos/photo-104-v8.jpg",scene:"scene-103",x:50.1,y:45.1,d:28,candidates:["大白蘑菇","巨大活動蘑菇","一般白蘑菇","一般活動蘑菇"]},
+{id:"photo-105",src:"photos/photo-105-v8.jpg",scene:"scene-105",x:50.0,y:45.0,d:27,candidates:["小白蘑菇","一般白蘑菇","一般活動蘑菇","一般灰蘑菇"]},
+{id:"photo-106",src:"photos/photo-106-v8.jpg",scene:"scene-106",x:25.9,y:45.1,d:22,candidates:["小冰藍蘑菇","小藍蘑菇","一般水晶蘑菇","一般冰藍蘑菇"]},
+{id:"photo-107",src:"photos/photo-107-v8.jpg",scene:"scene-107",x:25.6,y:45.1,d:32,candidates:["一般白蘑菇","大灰蘑菇","一般灰蘑菇","小灰蘑菇"]},
+{id:"photo-108",src:"photos/photo-108-v8.jpg",scene:"scene-108",x:50.1,y:45.0,d:27,candidates:["大毒蘑菇","一般毒蘑菇","一般白蘑菇","一般活動蘑菇"]},
+{id:"photo-109",src:"photos/photo-109-v8.jpg",scene:"scene-107",x:25.6,y:45.1,d:32,candidates:["一般白蘑菇","大灰蘑菇","大白蘑菇","小灰蘑菇"]},
+{id:"photo-110",src:"photos/photo-110-v8.jpg",scene:"scene-110",x:62.9,y:45.1,d:27,candidates:["大電蘑菇","大黃蘑菇","小黃蘑菇","一般電蘑菇"]},
+{id:"photo-111",src:"photos/photo-111-v8.jpg",scene:"scene-110",x:62.9,y:45.1,d:27,candidates:["一般電蘑菇","一般黃蘑菇","大電蘑菇","小黃蘑菇"]},
+{id:"photo-112",src:"photos/photo-112-v8.jpg",scene:"scene-112",x:51.1,y:45.1,d:27,candidates:["大水蘑菇","小藍蘑菇","一般冰藍蘑菇","一般水蘑菇"]},
+{id:"photo-113",src:"photos/photo-113-v8.jpg",scene:"scene-113",x:59.5,y:45.1,d:27,candidates:["一般火蘑菇","大紅蘑菇","一般紅蘑菇","一般活動蘑菇"]},
+{id:"photo-114",src:"photos/photo-114-v8.jpg",scene:"scene-114",x:50.1,y:45.1,d:27,candidates:["大電蘑菇","大黃蘑菇","小黃蘑菇","一般電蘑菇"]},
+{id:"photo-115",src:"photos/photo-115-v8.jpg",scene:"scene-114",x:50.1,y:45.1,d:27,candidates:["大電蘑菇","小黃蘑菇","一般電蘑菇","一般黃蘑菇"]},
+{id:"photo-116",src:"photos/photo-116-v8.jpg",scene:"scene-116",x:50.0,y:45.0,d:32,candidates:["大紫蘑菇","小紫蘑菇","一般紫蘑菇","大粉紅蘑菇"]},
+{id:"photo-117",src:"photos/photo-117-v8.jpg",scene:"scene-116",x:50.0,y:45.0,d:32,candidates:["一般粉紅蘑菇","大粉紅蘑菇","小紫蘑菇","大紫蘑菇"]},
+{id:"photo-118",src:"photos/photo-118-v8.jpg",scene:"scene-118",x:50.1,y:45.1,d:28,candidates:["大白蘑菇","一般活動蘑菇","巨大活動蘑菇","一般毒蘑菇"]},
+{id:"photo-119",src:"photos/photo-119-v8.jpg",scene:"scene-119",x:45.6,y:45.1,d:27,candidates:["大紅蘑菇","一般紅蘑菇","大火蘑菇","小紅蘑菇"]}
 ];
 function allSpecies(){var a=[];CATEGORIES.forEach(function(c){a=a.concat(c.items);});return a;}
 function candidatesFor(photo){
@@ -248,7 +248,59 @@ var t=tally(votes),out=[];
 PHOTOS.forEach(function(p){var s=summarize(p.id,t[p.id]);if(s.confirmed)out.push({photoId:p.id,species:s.topSpecies,votes:s.topVotes,totalVotes:s.totalVotes});});
 return out;
 }
-if(typeof module!=="undefined")module.exports={CONSENSUS:CONSENSUS,DEFAULT_SCRIPT_URL:DEFAULT_SCRIPT_URL,resolveScriptUrl:resolveScriptUrl,mergeVotes:mergeVotes,CATEGORIES:CATEGORIES,PHOTOS:PHOTOS,tally:tally,summarize:summarize,confirmedList:confirmedList,allSpecies:allSpecies,candidatesFor:candidatesFor};
+// ===== 出題順序打散（v8）：每裝置隨機 seed、同場景配對間隔至少 10 題 =====
+var SCENE_GAP=10; // 同 scene 兩題之間至少隔 10 題（位置差 > 10）
+function hashSeed(str){var h=2166136261;str=String(str||"");for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function seededRng(seed){var a=hashSeed(seed);return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function shuffleOrder(photos,seed,excludeIds){
+var excl={};(excludeIds||[]).forEach(function(id){excl[id]=1;});
+var pool=(photos||[]).filter(function(p){return !excl[p.id];});
+var rng=seededRng(seed);
+function violations(order){
+var last={},bad=0;
+for(var i=0;i<order.length;i++){var sc=order[i].scene||order[i].id;
+if(last[sc]!==undefined&&i-last[sc]<=SCENE_GAP)bad++;
+last[sc]=i;}
+return bad;
+}
+var best=null,bestBad=Infinity;
+for(var attempt=0;attempt<300;attempt++){
+// Fisher-Yates 先全打散，再貪婪排程保證同場景間隔；尾端卡住就換一輪重排
+var rest=pool.slice();
+for(var i=rest.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var tmp=rest[i];rest[i]=rest[j];rest[j]=tmp;}
+var out=[];
+while(rest.length){
+var recent={};
+for(var k=Math.max(0,out.length-SCENE_GAP-1);k<out.length;k++)recent[out[k].scene||out[k].id]=1;
+var eligible=[];
+for(var m=0;m<rest.length;m++){if(!recent[rest[m].scene||rest[m].id])eligible.push(m);}
+var pick;
+if(eligible.length){pick=eligible[Math.floor(rng()*eligible.length)];}
+else{ // 剩下的全是近10題場景（題數太少時）：挑離上次出現最遠的，盡量拉開
+pick=0;var bestDist=-1;
+for(var n=0;n<rest.length;n++){
+var sc=rest[n].scene||rest[n].id,dist=out.length+1;
+for(var q=out.length-1;q>=0;q--){if((out[q].scene||out[q].id)===sc){dist=out.length-q;break;}}
+if(dist>bestDist){bestDist=dist;pick=n;}
+}
+}
+out.push(rest.splice(pick,1)[0]);
+}
+var bad=violations(out);
+if(bad<bestBad){best=out;bestBad=bad;}
+if(bestBad===0)break;
+}
+return best.map(function(p){return p.id;});
+}
+function nextInOrder(order,photos,votedIds,confirmedIds,skippedIds){
+var byId={};(photos||[]).forEach(function(p){byId[p.id]=p;});
+var skip={};[votedIds,confirmedIds,skippedIds].forEach(function(list){(list||[]).forEach(function(id){skip[id]=1;});});
+var seen={};
+for(var i=0;i<(order||[]).length;i++){var id=order[i];seen[id]=1;if(byId[id]&&!skip[id])return byId[id];}
+for(var j=0;j<(photos||[]).length;j++){var p=photos[j];if(!seen[p.id]&&!skip[p.id])return p;} // 新照片不在舊順序裡時補上
+return null;
+}
+if(typeof module!=="undefined")module.exports={CONSENSUS:CONSENSUS,DEFAULT_SCRIPT_URL:DEFAULT_SCRIPT_URL,resolveScriptUrl:resolveScriptUrl,mergeVotes:mergeVotes,CATEGORIES:CATEGORIES,PHOTOS:PHOTOS,tally:tally,summarize:summarize,confirmedList:confirmedList,allSpecies:allSpecies,candidatesFor:candidatesFor,SCENE_GAP:SCENE_GAP,hashSeed:hashSeed,seededRng:seededRng,shuffleOrder:shuffleOrder,nextInOrder:nextInOrder};
 </script>
 
 <script>
@@ -259,18 +311,50 @@ localStorage.setItem("ml_device",deviceId);
 var scriptUrl=resolveScriptUrl(localStorage.getItem("ml_script"));
 $("scriptUrl").value=scriptUrl;
 var localVotes=JSON.parse(localStorage.getItem("ml_votes")||"[]");
-var cloudVotes=null, idx=0, selected=null, skipped={};
+var cloudVotes=null, selected=null, skipped={};
+// 出題 seed：每裝置隨機產生並保存，重新整理順序穩定、不同裝置順序不同
+var quizSeed=localStorage.getItem("ml_seed")||("seed-"+Math.random().toString(36).slice(2)+Date.now().toString(36));
+localStorage.setItem("ml_seed",quizSeed);
+var quizOrder=null, orderPreCloud=false;
 function votes(){return mergeVotes(cloudVotes,localVotes);}
 function myVoted(){var s={};votes().forEach(function(v){if(v.deviceId===deviceId&&!s[v.photoId])s[v.photoId]=v.species;});return s;}
 function setCloudStatus(m){$("cloudStatus").textContent="雲端連線狀態："+m;}
+function ensureOrder(){
+if(quizOrder)return quizOrder;
+var stored=null;
+try{stored=JSON.parse(localStorage.getItem("ml_order")||"null");}catch(e){stored=null;}
+var validIds={};PHOTOS.forEach(function(p){validIds[p.id]=1;});
+if(stored&&stored.seed===quizSeed&&Array.isArray(stored.ids)&&stored.ids.length&&stored.ids.every(function(id){return validIds[id];})){
+quizOrder=stored.ids.slice();
+// 之後新增的照片不在舊順序裡：打散後接在後面
+var inOrder={};quizOrder.forEach(function(id){inOrder[id]=1;});
+var fresh=PHOTOS.filter(function(p){return !inOrder[p.id];});
+if(fresh.length){
+quizOrder=quizOrder.concat(shuffleOrder(fresh,quizSeed+"-append-"+fresh.length));
+localStorage.setItem("ml_order",JSON.stringify({seed:quizSeed,ids:quizOrder}));
+}
+return quizOrder;
+}
+// 首次建立：排除已投/已達標，間隔以實際會看到的題目計算
+var mine=myVoted(),t=tally(votes()),exclude=[];
+PHOTOS.forEach(function(p){if(mine[p.id]||summarize(p.id,t[p.id]).confirmed)exclude.push(p.id);});
+quizOrder=shuffleOrder(PHOTOS,quizSeed,exclude);
+orderPreCloud=!cloudVotes;
+localStorage.setItem("ml_order",JSON.stringify({seed:quizSeed,ids:quizOrder}));
+return quizOrder;
+}
+function rebuildOrderAfterCloud(){ // 雲端票載入後若順序是雲端前建的，依完整已投清單重建一次
+if(!orderPreCloud)return;
+orderPreCloud=false;
+var mine=myVoted(),t=tally(votes()),exclude=[];
+PHOTOS.forEach(function(p){if(mine[p.id]||summarize(p.id,t[p.id]).confirmed)exclude.push(p.id);});
+quizOrder=shuffleOrder(PHOTOS,quizSeed,exclude);
+localStorage.setItem("ml_order",JSON.stringify({seed:quizSeed,ids:quizOrder}));
+}
 function current(){
-var mine=myVoted(),t=tally(votes());
-for(var i=0;i<PHOTOS.length;i++){
-var p=PHOTOS[(idx+i)%PHOTOS.length];
-if(mine[p.id]||skipped[p.id])continue;
-if(summarize(p.id,t[p.id]).confirmed)continue;
-return p;
-} return null;
+var mine=myVoted(),t=tally(votes()),confirmed=[];
+PHOTOS.forEach(function(p){if(summarize(p.id,t[p.id]).confirmed)confirmed.push(p.id);});
+return nextInOrder(ensureOrder(),PHOTOS,Object.keys(mine),confirmed,Object.keys(skipped));
 }
 function renderOptions(p){
 var candHtml="";
@@ -355,7 +439,7 @@ if(!scriptUrl){cloudVotes=null;setCloudStatus("未設定，暫用本機模式");
 setCloudStatus("連線中…");
 fetch(scriptUrl).then(function(r){return r.json();}).then(function(res){
 if(!res||res.ok===false)throw new Error("bad response");
-cloudVotes=res.votes||[];setCloudStatus("已連線雲端（雲端票數 "+cloudVotes.length+"）");render();toast("已連線雲端投票");
+cloudVotes=res.votes||[];rebuildOrderAfterCloud();setCloudStatus("已連線雲端（雲端票數 "+cloudVotes.length+"）");render();toast("已連線雲端投票");
 }).catch(function(){cloudVotes=null;setCloudStatus("連線失敗，暫用本機模式");render();toast("雲端連線失敗，暫用本機模式");});
 }
 $("saveUrlBtn").onclick=function(){

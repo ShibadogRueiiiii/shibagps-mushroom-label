@@ -2,7 +2,7 @@ const fs=require('fs');
 const html=fs.readFileSync(__dirname+'/index.html','utf8');
 const core=html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];
 const m={exports:{}}; new Function('module','exports',core)(m,m.exports);
-const {CATEGORIES,PHOTOS,tally,summarize,confirmedList,CONSENSUS,allSpecies,candidatesFor,DEFAULT_SCRIPT_URL,resolveScriptUrl,mergeVotes}=m.exports;
+const {CATEGORIES,PHOTOS,tally,summarize,confirmedList,CONSENSUS,allSpecies,candidatesFor,DEFAULT_SCRIPT_URL,resolveScriptUrl,mergeVotes,SCENE_GAP,shuffleOrder,nextInOrder}=m.exports;
 let fail=0; const ok=(c,n)=>{console.log((c?'PASS':'FAIL')+' '+n); if(!c)fail++;};
 ok(CATEGORIES.length===6,'六分類');
 ok(CATEGORIES.reduce((a,c)=>a+c.items.length,0)===36,'共36種');
@@ -41,7 +41,7 @@ ok(DEFAULT_SCRIPT_URL==='https://script.google.com/macros/s/AKfycbyPSFiHhsYXMl1I
 ok(resolveScriptUrl('')===DEFAULT_SCRIPT_URL&&resolveScriptUrl(null)===DEFAULT_SCRIPT_URL&&resolveScriptUrl('  ')===DEFAULT_SCRIPT_URL,'未填/清空用預設網址');
 ok(resolveScriptUrl(' https://example.com/exec ')==='https://example.com/exec','自填網址覆寫預設');
 ok(PHOTOS.length===119,'照片119張');
-ok(PHOTOS.every(p=>p.src.endsWith('-v7.jpg')),'v7快取破除檔名');
+ok(PHOTOS.every(p=>p.src.endsWith('-v8.jpg')),'v8快取破除檔名');
 ok(new Set(PHOTOS.map(p=>p.id)).size===119,'照片id不重複');
 // 本機+雲端合併：雲端優先、同裝置同照片不重複計
 const merged=mergeVotes(
@@ -57,4 +57,42 @@ ok(html.includes('$("ring").style.width=(p.d||22)+"%"'),'紅圈大小依照片�
 const p11=PHOTOS.find(p=>p.id==='photo-011');
 ok(p11.x===50.1&&p11.y===45.1,'photo-011紅圈已修到小冰藍蘑菇上');
 ok(PHOTOS.every(p=>fs.existsSync(__dirname+'/'+p.src)),'119張照片檔案都存在');
+
+// v8 出題順序打散
+ok(PHOTOS.every(p=>typeof p.scene==='string'&&p.scene.length>0),'每張照片有scene場景標記');
+const sceneCount={}; PHOTOS.forEach(p=>sceneCount[p.scene]=(sceneCount[p.scene]||0)+1);
+ok(Object.values(sceneCount).filter(n=>n>1).length>=30,'同場景配對組>=30組');
+ok(Math.max(...Object.values(sceneCount))<=6,'最大場景組<=6張');
+function gapOk(order){
+  const byId={}; PHOTOS.forEach(p=>byId[p.id]=p);
+  const last={};
+  for(let i=0;i<order.length;i++){
+    const sc=byId[order[i]].scene;
+    if(last[sc]!==undefined && i-last[sc]<=SCENE_GAP) return false;
+    last[sc]=i;
+  }
+  return true;
+}
+let allGap=true, orders=new Set();
+for(let s=0;s<50;s++){
+  const o=shuffleOrder(PHOTOS,'seed-test-'+s);
+  if(o.length!==119||new Set(o).size!==119||!gapOk(o)) allGap=false;
+  orders.add(o.join(','));
+}
+ok(allGap,'50個seed打散皆119張不重複且同場景間隔>10題');
+ok(orders.size===50,'不同seed順序不同');
+ok(JSON.stringify(shuffleOrder(PHOTOS,'seed-stable'))===JSON.stringify(shuffleOrder(PHOTOS,'seed-stable')),'同seed順序穩定（重新整理不變）');
+ok(JSON.stringify(shuffleOrder(PHOTOS,'seed-a'))!==JSON.stringify(shuffleOrder(PHOTOS,'seed-b')),'不同裝置seed順序不同');
+// 已投不重出 + 排除已投後間隔仍成立
+const votedIds=PHOTOS.slice(0,37).map(p=>p.id);
+const o2=shuffleOrder(PHOTOS,'seed-voted',votedIds);
+ok(o2.length===82&&o2.every(id=>!votedIds.includes(id)),'排除已投37張剩82張');
+ok(gapOk(o2),'排除已投後同場景間隔仍>10題');
+const nxt=nextInOrder(o2,PHOTOS,votedIds,[],[]);
+ok(nxt&&nxt.id===o2[0],'下一題為打散順序第一張未投');
+const nxt2=nextInOrder(o2,PHOTOS,votedIds.concat([o2[0]]),[],[o2[1]]);
+ok(nxt2&&nxt2.id===o2[2],'已投/跳過不重出');
+ok(nextInOrder(o2,PHOTOS,PHOTOS.map(p=>p.id),[],[])===null,'全部投完回null');
+ok(html.includes('ml_seed')&&html.includes('ml_order'),'seed與順序存localStorage');
+ok(html.includes('題目順序隨機打散'),'頁面說明隨機打散');
 console.log(fail?('FAILED '+fail):'ALL PASS'); process.exit(fail?1:0);
