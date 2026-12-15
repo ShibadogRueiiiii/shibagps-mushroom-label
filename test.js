@@ -49,4 +49,9 @@ ok(merged.length===3,'合併去重3票');
 ok(summarize('photo-001',tally(merged)['photo-001']).topSpecies==='小紫蘑菇','合併雲端優先');
 ok(mergeVotes(null,[{photoId:'photo-001',species:'小紫蘑菇',deviceId:'me'}]).length===1,'雲端失敗退回本機票');
 ok(html.includes('id="cloudStatus"')&&html.includes('已預設連線雲端投票'),'連線狀態顯示+預設說明');
+// v5 紅圈座標逐張目視核對（裁切圖座標，圈中心=蘑菇叢集）
+ok(PHOTOS.every(p=>p.x>0&&p.x<100&&p.y>0&&p.y<100&&p.d>=20&&p.d<=40),'紅圈座標與直徑合理');
+ok(html.includes('$("ring").style.width=(p.d||22)+"%"'),'紅圈大小依照片設定');
+const p11=PHOTOS.find(p=>p.id==='photo-011');
+ok(p11.x===50.1&&p11.y===45.1,'photo-011紅圈已修到小冰藍蘑菇上');
 console.log(fail?('FAILED '+fail):'ALL PASS'); process.exit(fail?1:0);

@@ -84,24 +84,24 @@ var CATEGORIES = [
 {name:"活動蘑菇",items:["一般活動蘑菇","巨大活動蘑菇"]}
 ];
 // 照片清單：之後從雲端資料夾下載新截圖、裁切後加進這裡更新網站
-// x,y 為紅圈中心位置（百分比）
+// x,y 為紅圈中心位置（百分比，v5 逐張目視核對蘑菇中心後裁切放大、遮住種類標籤）；d 為紅圈直徑（照片寬百分比）
 var PHOTOS = [
-{id:"photo-001",src:"photos/photo-001.jpg",x:24,y:83,candidates:["小紅蘑菇","小紫蘑菇","一般紫蘑菇","一般水蘑菇"]},
-{id:"photo-002",src:"photos/photo-002.jpg",x:62,y:29,candidates:["小黃蘑菇","一般紅蘑菇","小紅蘑菇","小粉紅蘑菇"]},
-{id:"photo-003",src:"photos/photo-003.jpg",x:25,y:62,candidates:["小藍蘑菇","一般冰藍蘑菇","一般水蘑菇","小冰藍蘑菇"]},
-{id:"photo-004",src:"photos/photo-004.jpg",x:55,y:56,candidates:["大水蘑菇","一般冰藍蘑菇","一般水蘑菇","一般電蘑菇"]},
-{id:"photo-005",src:"photos/photo-005.jpg",x:35,y:57,candidates:["一般白蘑菇","巨大活動蘑菇","一般活動蘑菇","一般毒蘑菇"]},
-{id:"photo-006",src:"photos/photo-006.jpg",x:85,y:70,candidates:["一般活動蘑菇","一般白蘑菇","大白蘑菇","一般毒蘑菇"]},
-{id:"photo-007",src:"photos/photo-007.jpg",x:82,y:66,candidates:["一般粉紅蘑菇","一般活動蘑菇","一般白蘑菇","巨大活動蘑菇"]},
-{id:"photo-008",src:"photos/photo-008.jpg",x:44,y:58,candidates:["大水晶蘑菇","一般冰藍蘑菇","一般水晶蘑菇","大冰藍蘑菇"]},
-{id:"photo-009",src:"photos/photo-009.jpg",x:42,y:74,candidates:["大冰藍蘑菇", "一般水晶蘑菇", "大水晶蘑菇", "一般冰藍蘑菇"]},
-{id:"photo-010",src:"photos/photo-010.jpg",x:72,y:68,candidates:["小冰藍蘑菇", "一般藍蘑菇", "小紫蘑菇", "小藍蘑菇"]},
-{id:"photo-011",src:"photos/photo-011.jpg",x:65,y:60,candidates:["小冰藍蘑菇", "小藍蘑菇", "一般水蘑菇", "一般冰藍蘑菇"]},
-{id:"photo-012",src:"photos/photo-012.jpg",x:52,y:25,candidates:["大火蘑菇", "一般紅蘑菇", "一般火蘑菇", "大紅蘑菇"]},
-{id:"photo-013",src:"photos/photo-013.jpg",x:66,y:72,candidates:["一般活動蘑菇", "一般毒蘑菇", "大白蘑菇", "一般白蘑菇"]},
-{id:"photo-014",src:"photos/photo-014.jpg",x:52,y:45,candidates:["小白蘑菇", "小粉紅蘑菇", "一般白蘑菇", "小灰蘑菇"]},
-{id:"photo-015",src:"photos/photo-015.jpg",x:52,y:42,candidates:["一般黃蘑菇", "大黃蘑菇", "一般電蘑菇", "大電蘑菇"]},
-{id:"photo-016",src:"photos/photo-016.jpg",x:56,y:52,candidates:["一般電蘑菇", "大電蘑菇", "一般黃蘑菇", "小黃蘑菇"]}
+{id:"photo-001",src:"photos/photo-001.jpg",x:39.3,y:49.2,d:24,candidates:["小紅蘑菇","小紫蘑菇","一般紫蘑菇","一般水蘑菇"]},
+{id:"photo-002",src:"photos/photo-002.jpg",x:50.2,y:45.2,d:24,candidates:["小黃蘑菇","一般紅蘑菇","小紅蘑菇","小粉紅蘑菇"]},
+{id:"photo-003",src:"photos/photo-003.jpg",x:40.9,y:45.1,d:24,candidates:["小藍蘑菇","一般冰藍蘑菇","一般水蘑菇","小冰藍蘑菇"]},
+{id:"photo-004",src:"photos/photo-004.jpg",x:50.1,y:45.1,d:30,candidates:["大水蘑菇","一般冰藍蘑菇","一般水蘑菇","一般電蘑菇"]},
+{id:"photo-005",src:"photos/photo-005.jpg",x:50.0,y:45.0,d:34,candidates:["一般白蘑菇","巨大活動蘑菇","一般活動蘑菇","一般毒蘑菇"]},
+{id:"photo-006",src:"photos/photo-006.jpg",x:78.7,y:45.1,d:34,candidates:["一般活動蘑菇","一般白蘑菇","大白蘑菇","一般毒蘑菇"]},
+{id:"photo-007",src:"photos/photo-007.jpg",x:75.5,y:45.1,d:34,candidates:["一般粉紅蘑菇","一般活動蘑菇","一般白蘑菇","巨大活動蘑菇"]},
+{id:"photo-008",src:"photos/photo-008.jpg",x:50.1,y:45.1,d:28,candidates:["大水晶蘑菇","一般冰藍蘑菇","一般水晶蘑菇","大冰藍蘑菇"]},
+{id:"photo-009",src:"photos/photo-009.jpg",x:50.2,y:45.1,d:32,candidates:["大冰藍蘑菇", "一般水晶蘑菇", "大水晶蘑菇", "一般冰藍蘑菇"]},
+{id:"photo-010",src:"photos/photo-010.jpg",x:72.2,y:45.1,d:24,candidates:["小冰藍蘑菇", "一般藍蘑菇", "小紫蘑菇", "小藍蘑菇"]},
+{id:"photo-011",src:"photos/photo-011.jpg",x:50.1,y:45.1,d:24,candidates:["小冰藍蘑菇", "小藍蘑菇", "一般水蘑菇", "一般冰藍蘑菇"]},
+{id:"photo-012",src:"photos/photo-012.jpg",x:50.0,y:45.2,d:30,candidates:["大火蘑菇", "一般紅蘑菇", "一般火蘑菇", "大紅蘑菇"]},
+{id:"photo-013",src:"photos/photo-013.jpg",x:50.1,y:45.1,d:30,candidates:["一般活動蘑菇", "一般毒蘑菇", "大白蘑菇", "一般白蘑菇"]},
+{id:"photo-014",src:"photos/photo-014.jpg",x:50.2,y:45.0,d:24,candidates:["小白蘑菇", "小粉紅蘑菇", "一般白蘑菇", "小灰蘑菇"]},
+{id:"photo-015",src:"photos/photo-015.jpg",x:50.1,y:45.1,d:36,candidates:["一般黃蘑菇", "大黃蘑菇", "一般電蘑菇", "大電蘑菇"]},
+{id:"photo-016",src:"photos/photo-016.jpg",x:50.2,y:45.0,d:30,candidates:["一般電蘑菇", "大電蘑菇", "一般黃蘑菇", "小黃蘑菇"]}
 ];
 function allSpecies(){var a=[];CATEGORIES.forEach(function(c){a=a.concat(c.items);});return a;}
 function candidatesFor(photo){
@@ -194,7 +194,7 @@ $("stDone").textContent=done;
 $("stMode").textContent=cloudVotes?"雲端":"本機";
 var p=current();
 if(p){
-$("photo").src=p.src;$("ring").style.left=p.x+"%";$("ring").style.top=p.y+"%";$("ring").style.display="block";
+$("photo").src=p.src;$("ring").style.left=p.x+"%";$("ring").style.top=p.y+"%";$("ring").style.width=(p.d||22)+"%";$("ring").style.display="block";
 var s=summarize(p.id,t[p.id]);
 $("qTitle").textContent="這是什麼蘑菇？（"+p.id+"）";
 $("qHint").textContent=s.totalVotes?("目前最高票："+s.topSpecies+" "+s.topVotes+" 票，滿 "+CONSENSUS+" 票確認"):"還沒有人標注這張，你是第一個！";
