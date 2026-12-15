@@ -1,0 +1,1496 @@
+{
+ "photo-001": {
+  "x": 39.3,
+  "y": 49.2,
+  "d": 24
+ },
+ "photo-002": {
+  "x": 50.2,
+  "y": 45.2,
+  "d": 24
+ },
+ "photo-003": {
+  "x": 40.9,
+  "y": 45.1,
+  "d": 24
+ },
+ "photo-004": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 30
+ },
+ "photo-005": {
+  "x": 50.0,
+  "y": 45.0,
+  "d": 34
+ },
+ "photo-006": {
+  "x": 78.7,
+  "y": 45.1,
+  "d": 34
+ },
+ "photo-007": {
+  "x": 75.5,
+  "y": 45.1,
+  "d": 34
+ },
+ "photo-008": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 28
+ },
+ "photo-009": {
+  "x": 50.2,
+  "y": 45.1,
+  "d": 32
+ },
+ "photo-010": {
+  "x": 72.2,
+  "y": 45.1,
+  "d": 24
+ },
+ "photo-011": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 24
+ },
+ "photo-012": {
+  "x": 50.0,
+  "y": 45.2,
+  "d": 30
+ },
+ "photo-013": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 30
+ },
+ "photo-014": {
+  "x": 50.2,
+  "y": 45.0,
+  "d": 24
+ },
+ "photo-015": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 36
+ },
+ "photo-016": {
+  "x": 50.2,
+  "y": 45.0,
+  "d": 30
+ },
+ "photo-017": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 30,
+  "cloudTime": "104146",
+  "species": "一般水蘑菇",
+  "candidates": [
+   "一般冰藍蘑菇",
+   "大水蘑菇",
+   "一般水蘑菇",
+   "小藍蘑菇"
+  ]
+ },
+ "photo-018": {
+  "x": 40.9,
+  "y": 45.1,
+  "d": 24,
+  "cloudTime": "104151",
+  "species": "小冰藍蘑菇",
+  "candidates": [
+   "小藍蘑菇",
+   "小冰藍蘑菇",
+   "一般水蘑菇",
+   "一般冰藍蘑菇"
+  ]
+ },
+ "photo-019": {
+  "x": 50.0,
+  "y": 45.1,
+  "d": 24,
+  "cloudTime": "104155",
+  "species": "小紅蘑菇",
+  "candidates": [
+   "小粉紅蘑菇",
+   "一般紅蘑菇",
+   "大紅蘑菇",
+   "小紅蘑菇"
+  ]
+ },
+ "photo-020": {
+  "x": 34.4,
+  "y": 47.7,
+  "d": 24,
+  "cloudTime": "104200",
+  "species": "小紫蘑菇",
+  "candidates": [
+   "小紫蘑菇",
+   "一般紫蘑菇",
+   "小粉紅蘑菇",
+   "大紫蘑菇"
+  ]
+ },
+ "photo-021": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 32,
+  "cloudTime": "104606",
+  "species": "一般活動蘑菇",
+  "candidates": [
+   "一般白蘑菇",
+   "一般活動蘑菇",
+   "巨大活動蘑菇",
+   "一般毒蘑菇"
+  ]
+ },
+ "photo-022": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 32,
+  "cloudTime": "104610",
+  "species": "一般活動蘑菇",
+  "candidates": [
+   "巨大活動蘑菇",
+   "一般毒蘑菇",
+   "一般白蘑菇",
+   "一般活動蘑菇"
+  ]
+ },
+ "photo-023": {
+  "x": 77.1,
+  "y": 45.1,
+  "d": 28,
+  "cloudTime": "105046",
+  "species": "一般火蘑菇",
+  "candidates": [
+   "一般火蘑菇",
+   "大火蘑菇",
+   "一般紅蘑菇",
+   "大紅蘑菇"
+  ]
+ },
+ "photo-024": {
+  "x": 77.1,
+  "y": 45.1,
+  "d": 28,
+  "cloudTime": "105052",
+  "species": "一般火蘑菇",
+  "candidates": [
+   "大紅蘑菇",
+   "一般紅蘑菇",
+   "大火蘑菇",
+   "一般火蘑菇"
+  ]
+ },
+ "photo-025": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 26,
+  "cloudTime": "105105",
+  "species": "一般白蘑菇",
+  "candidates": [
+   "小白蘑菇",
+   "一般活動蘑菇",
+   "一般白蘑菇",
+   "大白蘑菇"
+  ]
+ },
+ "photo-026": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 26,
+  "cloudTime": "105113",
+  "species": "一般白蘑菇",
+  "candidates": [
+   "一般白蘑菇",
+   "大白蘑菇",
+   "小白蘑菇",
+   "一般毒蘑菇"
+  ]
+ },
+ "photo-027": {
+  "x": 50.0,
+  "y": 45.1,
+  "d": 26,
+  "cloudTime": "105746",
+  "species": "一般火蘑菇",
+  "candidates": [
+   "大火蘑菇",
+   "一般火蘑菇",
+   "一般紅蘑菇",
+   "一般活動蘑菇"
+  ]
+ },
+ "photo-028": {
+  "x": 70.5,
+  "y": 45.1,
+  "d": 26,
+  "cloudTime": "105753",
+  "species": "一般火蘑菇",
+  "candidates": [
+   "一般紅蘑菇",
+   "大紅蘑菇",
+   "一般活動蘑菇",
+   "一般火蘑菇"
+  ]
+ },
+ "photo-029": {
+  "x": 50.0,
+  "y": 45.1,
+  "d": 26,
+  "cloudTime": "105803",
+  "species": "一般火蘑菇",
+  "candidates": [
+   "一般火蘑菇",
+   "一般粉紅蘑菇",
+   "大火蘑菇",
+   "一般紅蘑菇"
+  ]
+ },
+ "photo-030": {
+  "x": 50.1,
+  "y": 45.0,
+  "d": 22,
+  "cloudTime": "105809",
+  "species": "小紫蘑菇",
+  "candidates": [
+   "一般紫蘑菇",
+   "小粉紅蘑菇",
+   "小紫蘑菇",
+   "大紫蘑菇"
+  ]
+ },
+ "photo-031": {
+  "x": 50.1,
+  "y": 45.0,
+  "d": 22,
+  "cloudTime": "105813",
+  "species": "小紫蘑菇",
+  "candidates": [
+   "小紫蘑菇",
+   "大紫蘑菇",
+   "一般紫蘑菇",
+   "小粉紅蘑菇"
+  ]
+ },
+ "photo-032": {
+  "x": 50.0,
+  "y": 45.0,
+  "d": 26,
+  "cloudTime": "105818",
+  "species": "一般水晶蘑菇",
+  "candidates": [
+   "大水晶蘑菇",
+   "一般冰藍蘑菇",
+   "一般水晶蘑菇",
+   "大冰藍蘑菇"
+  ]
+ },
+ "photo-033": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 26,
+  "cloudTime": "105826",
+  "species": "一般水晶蘑菇",
+  "candidates": [
+   "一般水晶蘑菇",
+   "大冰藍蘑菇",
+   "大水晶蘑菇",
+   "一般冰藍蘑菇"
+  ]
+ },
+ "photo-034": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 26,
+  "cloudTime": "105833",
+  "species": "一般水蘑菇",
+  "candidates": [
+   "小藍蘑菇",
+   "一般水蘑菇",
+   "大水蘑菇",
+   "一般冰藍蘑菇"
+  ]
+ },
+ "photo-035": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 26,
+  "cloudTime": "105838",
+  "species": "一般水蘑菇",
+  "candidates": [
+   "一般冰藍蘑菇",
+   "大水蘑菇",
+   "小藍蘑菇",
+   "一般水蘑菇"
+  ]
+ },
+ "photo-036": {
+  "x": 27.8,
+  "y": 45.1,
+  "d": 24,
+  "cloudTime": "105848",
+  "species": "一般火蘑菇",
+  "candidates": [
+   "一般火蘑菇",
+   "一般紅蘑菇",
+   "大火蘑菇",
+   "一般活動蘑菇"
+  ]
+ },
+ "photo-037": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 24,
+  "cloudTime": "105858",
+  "species": "一般火蘑菇",
+  "candidates": [
+   "大紅蘑菇",
+   "大火蘑菇",
+   "一般火蘑菇",
+   "一般紅蘑菇"
+  ]
+ },
+ "photo-038": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 30,
+  "cloudTime": "105909",
+  "species": "大電蘑菇",
+  "candidates": [
+   "一般黃蘑菇",
+   "大電蘑菇",
+   "一般電蘑菇",
+   "大黃蘑菇"
+  ]
+ },
+ "photo-039": {
+  "x": 60.7,
+  "y": 45.1,
+  "d": 24,
+  "cloudTime": "105925",
+  "species": "一般粉紅蘑菇",
+  "candidates": [
+   "小粉紅蘑菇",
+   "一般粉紅蘑菇",
+   "大粉紅蘑菇",
+   "一般活動蘑菇"
+  ]
+ },
+ "photo-040": {
+  "x": 50.0,
+  "y": 45.0,
+  "d": 24,
+  "cloudTime": "105934",
+  "species": "一般紫蘑菇",
+  "candidates": [
+   "小紫蘑菇",
+   "大紫蘑菇",
+   "一般紫蘑菇",
+   "小粉紅蘑菇"
+  ]
+ },
+ "photo-041": {
+  "x": 50.0,
+  "y": 45.1,
+  "d": 26,
+  "cloudTime": "105943",
+  "species": "一般活動蘑菇",
+  "candidates": [
+   "一般活動蘑菇",
+   "一般白蘑菇",
+   "巨大活動蘑菇",
+   "一般毒蘑菇"
+  ]
+ },
+ "photo-042": {
+  "x": 50.0,
+  "y": 45.0,
+  "d": 24,
+  "cloudTime": "105951",
+  "species": "一般紫蘑菇",
+  "candidates": [
+   "一般紫蘑菇",
+   "小粉紅蘑菇",
+   "小紫蘑菇",
+   "大紫蘑菇"
+  ]
+ },
+ "photo-043": {
+  "x": 40.9,
+  "y": 45.1,
+  "d": 22,
+  "cloudTime": "105959",
+  "species": "小藍蘑菇",
+  "candidates": [
+   "小冰藍蘑菇",
+   "一般藍蘑菇",
+   "小藍蘑菇",
+   "一般水蘑菇"
+  ]
+ },
+ "photo-044": {
+  "x": 50.1,
+  "y": 45.0,
+  "d": 26,
+  "cloudTime": "110007",
+  "species": "一般電蘑菇",
+  "candidates": [
+   "大電蘑菇",
+   "一般黃蘑菇",
+   "小黃蘑菇",
+   "一般電蘑菇"
+  ]
+ },
+ "photo-045": {
+  "x": 50.0,
+  "y": 45.1,
+  "d": 32,
+  "cloudTime": "115106",
+  "species": "大黃蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "大電蘑菇",
+   "大黃蘑菇",
+   "小黃蘑菇",
+   "一般電蘑菇"
+  ]
+ },
+ "photo-046": {
+  "x": 50.0,
+  "y": 45.1,
+  "d": 32,
+  "cloudTime": "115110",
+  "species": "大黃蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般電蘑菇",
+   "大黃蘑菇",
+   "大電蘑菇",
+   "一般黃蘑菇"
+  ]
+ },
+ "photo-047": {
+  "x": 30.4,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115115",
+  "species": "一般水晶蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般水蘑菇",
+   "一般冰藍蘑菇",
+   "大水晶蘑菇",
+   "一般水晶蘑菇"
+  ]
+ },
+ "photo-048": {
+  "x": 30.4,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115121",
+  "species": "一般水晶蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "大水晶蘑菇",
+   "一般水晶蘑菇",
+   "大冰藍蘑菇",
+   "一般冰藍蘑菇"
+  ]
+ },
+ "photo-049": {
+  "x": 40.5,
+  "y": 45.0,
+  "d": 27,
+  "cloudTime": "115133",
+  "species": "一般電蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般電蘑菇",
+   "大黃蘑菇",
+   "小黃蘑菇",
+   "一般黃蘑菇"
+  ]
+ },
+ "photo-050": {
+  "x": 50.1,
+  "y": 45.0,
+  "d": 27,
+  "cloudTime": "115142",
+  "species": "一般毒蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大毒蘑菇",
+   "一般藍蘑菇",
+   "一般毒蘑菇",
+   "一般白蘑菇"
+  ]
+ },
+ "photo-051": {
+  "x": 50.1,
+  "y": 45.0,
+  "d": 27,
+  "cloudTime": "115149",
+  "species": "一般毒蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "一般活動蘑菇",
+   "大毒蘑菇",
+   "一般毒蘑菇",
+   "一般藍蘑菇"
+  ]
+ },
+ "photo-052": {
+  "x": 50.0,
+  "y": 45.1,
+  "d": 22,
+  "cloudTime": "115213",
+  "species": "小灰蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大灰蘑菇",
+   "小白蘑菇",
+   "一般灰蘑菇",
+   "小灰蘑菇"
+  ]
+ },
+ "photo-053": {
+  "x": 50.0,
+  "y": 45.1,
+  "d": 22,
+  "cloudTime": "115217",
+  "species": "小灰蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "一般白蘑菇",
+   "大灰蘑菇",
+   "小白蘑菇",
+   "小灰蘑菇"
+  ]
+ },
+ "photo-054": {
+  "x": 50.0,
+  "y": 45.1,
+  "d": 32,
+  "cloudTime": "115225",
+  "species": "大紫蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "一般粉紅蘑菇",
+   "一般紫蘑菇",
+   "大紫蘑菇",
+   "大粉紅蘑菇"
+  ]
+ },
+ "photo-055": {
+  "x": 50.0,
+  "y": 45.1,
+  "d": 32,
+  "cloudTime": "115230",
+  "species": "大紫蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "小紫蘑菇",
+   "大紫蘑菇",
+   "一般粉紅蘑菇",
+   "一般紫蘑菇"
+  ]
+ },
+ "photo-056": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 32,
+  "cloudTime": "115243",
+  "species": "大粉紅蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "小粉紅蘑菇",
+   "大粉紅蘑菇",
+   "大紫蘑菇",
+   "一般粉紅蘑菇"
+  ]
+ },
+ "photo-057": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 32,
+  "cloudTime": "115247",
+  "species": "大粉紅蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "小粉紅蘑菇",
+   "大紫蘑菇",
+   "大粉紅蘑菇",
+   "一般活動蘑菇"
+  ]
+ },
+ "photo-058": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 32,
+  "cloudTime": "115256",
+  "species": "大水蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "一般水蘑菇",
+   "一般冰藍蘑菇",
+   "大水蘑菇",
+   "大藍蘑菇"
+  ]
+ },
+ "photo-059": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 32,
+  "cloudTime": "115301",
+  "species": "大水蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大水蘑菇",
+   "大藍蘑菇",
+   "一般水蘑菇",
+   "大冰藍蘑菇"
+  ]
+ },
+ "photo-060": {
+  "x": 50.1,
+  "y": 45.0,
+  "d": 27,
+  "cloudTime": "115310",
+  "species": "一般黃蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "大黃蘑菇",
+   "一般黃蘑菇",
+   "小黃蘑菇",
+   "一般電蘑菇"
+  ]
+ },
+ "photo-061": {
+  "x": 50.1,
+  "y": 45.0,
+  "d": 27,
+  "cloudTime": "115314",
+  "species": "一般黃蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般電蘑菇",
+   "一般黃蘑菇",
+   "小黃蘑菇",
+   "大電蘑菇"
+  ]
+ },
+ "photo-062": {
+  "x": 28.7,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115322",
+  "species": "一般水蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "小藍蘑菇",
+   "一般藍蘑菇",
+   "大水蘑菇",
+   "一般水蘑菇"
+  ]
+ },
+ "photo-063": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115328",
+  "species": "一般水蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "大水蘑菇",
+   "一般水蘑菇",
+   "一般藍蘑菇",
+   "一般冰藍蘑菇"
+  ]
+ },
+ "photo-064": {
+  "x": 50.0,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115337",
+  "species": "一般水蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般冰藍蘑菇",
+   "小藍蘑菇",
+   "一般水蘑菇",
+   "大水蘑菇"
+  ]
+ },
+ "photo-065": {
+  "x": 50.0,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115341",
+  "species": "一般水蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "一般水蘑菇",
+   "一般冰藍蘑菇",
+   "小藍蘑菇",
+   "一般藍蘑菇"
+  ]
+ },
+ "photo-066": {
+  "x": 61.2,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115401",
+  "species": "一般電蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "大黃蘑菇",
+   "一般電蘑菇",
+   "大電蘑菇",
+   "小黃蘑菇"
+  ]
+ },
+ "photo-067": {
+  "x": 61.2,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115406",
+  "species": "一般電蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大電蘑菇",
+   "小黃蘑菇",
+   "一般電蘑菇",
+   "一般黃蘑菇"
+  ]
+ },
+ "photo-068": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115410",
+  "species": "一般火蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大紅蘑菇",
+   "一般火蘑菇",
+   "大火蘑菇",
+   "一般紅蘑菇"
+  ]
+ },
+ "photo-069": {
+  "x": 50.1,
+  "y": 45.0,
+  "d": 27,
+  "cloudTime": "115415",
+  "species": "一般紫蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "小粉紅蘑菇",
+   "一般紫蘑菇",
+   "一般粉紅蘑菇",
+   "小紫蘑菇"
+  ]
+ },
+ "photo-070": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115420",
+  "species": "一般灰蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般白蘑菇",
+   "小白蘑菇",
+   "大灰蘑菇",
+   "一般灰蘑菇"
+  ]
+ },
+ "photo-071": {
+  "x": 54.4,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115424",
+  "species": "一般火蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般火蘑菇",
+   "一般活動蘑菇",
+   "一般紅蘑菇",
+   "大火蘑菇"
+  ]
+ },
+ "photo-072": {
+  "x": 50.1,
+  "y": 45.0,
+  "d": 27,
+  "cloudTime": "115435",
+  "species": "一般紅蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "小紅蘑菇",
+   "一般火蘑菇",
+   "一般紅蘑菇",
+   "大紅蘑菇"
+  ]
+ },
+ "photo-073": {
+  "x": 50.1,
+  "y": 45.0,
+  "d": 27,
+  "cloudTime": "115438",
+  "species": "一般紅蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大火蘑菇",
+   "小紅蘑菇",
+   "一般紅蘑菇",
+   "一般火蘑菇"
+  ]
+ },
+ "photo-074": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115443",
+  "species": "一般灰蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般白蘑菇",
+   "一般灰蘑菇",
+   "小白蘑菇",
+   "大灰蘑菇"
+  ]
+ },
+ "photo-075": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 28,
+  "cloudTime": "115447",
+  "species": "一般活動蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般毒蘑菇",
+   "一般活動蘑菇",
+   "一般白蘑菇",
+   "巨大活動蘑菇"
+  ]
+ },
+ "photo-076": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115456",
+  "species": "一般火蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "一般紅蘑菇",
+   "大火蘑菇",
+   "一般火蘑菇",
+   "大紅蘑菇"
+  ]
+ },
+ "photo-077": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115500",
+  "species": "一般藍蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般藍蘑菇",
+   "小藍蘑菇",
+   "大水蘑菇",
+   "一般水蘑菇"
+  ]
+ },
+ "photo-078": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115504",
+  "species": "一般火蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大火蘑菇",
+   "大紅蘑菇",
+   "一般火蘑菇",
+   "一般活動蘑菇"
+  ]
+ },
+ "photo-079": {
+  "x": 50.2,
+  "y": 45.1,
+  "d": 22,
+  "cloudTime": "115510",
+  "species": "小紅蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大紅蘑菇",
+   "一般火蘑菇",
+   "一般紅蘑菇",
+   "小紅蘑菇"
+  ]
+ },
+ "photo-080": {
+  "x": 40.5,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115526",
+  "species": "一般水晶蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "大水晶蘑菇",
+   "一般冰藍蘑菇",
+   "大冰藍蘑菇",
+   "一般水晶蘑菇"
+  ]
+ },
+ "photo-081": {
+  "x": 40.5,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115530",
+  "species": "一般水晶蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般冰藍蘑菇",
+   "一般水晶蘑菇",
+   "大冰藍蘑菇",
+   "一般水蘑菇"
+  ]
+ },
+ "photo-082": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115534",
+  "species": "一般粉紅蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般粉紅蘑菇",
+   "大粉紅蘑菇",
+   "一般紫蘑菇",
+   "一般活動蘑菇"
+  ]
+ },
+ "photo-083": {
+  "x": 21.9,
+  "y": 45.0,
+  "d": 27,
+  "cloudTime": "115537",
+  "species": "一般火蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般紅蘑菇",
+   "大火蘑菇",
+   "一般活動蘑菇",
+   "一般火蘑菇"
+  ]
+ },
+ "photo-084": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 22,
+  "cloudTime": "115546",
+  "species": "小白蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "小灰蘑菇",
+   "小白蘑菇",
+   "一般白蘑菇",
+   "大白蘑菇"
+  ]
+ },
+ "photo-085": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 22,
+  "cloudTime": "115551",
+  "species": "小白蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大白蘑菇",
+   "小灰蘑菇",
+   "一般活動蘑菇",
+   "小白蘑菇"
+  ]
+ },
+ "photo-086": {
+  "x": 50.2,
+  "y": 45.2,
+  "d": 22,
+  "cloudTime": "115555",
+  "species": "小藍蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般藍蘑菇",
+   "一般水蘑菇",
+   "小藍蘑菇",
+   "小冰藍蘑菇"
+  ]
+ },
+ "photo-087": {
+  "x": 36.3,
+  "y": 45.0,
+  "d": 27,
+  "cloudTime": "115604",
+  "species": "一般水晶蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "一般水蘑菇",
+   "一般冰藍蘑菇",
+   "大水晶蘑菇",
+   "一般水晶蘑菇"
+  ]
+ },
+ "photo-088": {
+  "x": 36.3,
+  "y": 45.0,
+  "d": 27,
+  "cloudTime": "115607",
+  "species": "一般水晶蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般冰藍蘑菇",
+   "大水晶蘑菇",
+   "大冰藍蘑菇",
+   "一般水晶蘑菇"
+  ]
+ },
+ "photo-089": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115611",
+  "species": "一般火蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般紅蘑菇",
+   "一般火蘑菇",
+   "大紅蘑菇",
+   "一般活動蘑菇"
+  ]
+ },
+ "photo-090": {
+  "x": 50.0,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115615",
+  "species": "一般毒蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大毒蘑菇",
+   "一般白蘑菇",
+   "一般毒蘑菇",
+   "一般藍蘑菇"
+  ]
+ },
+ "photo-091": {
+  "x": 48.9,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115618",
+  "species": "一般白蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "小白蘑菇",
+   "一般灰蘑菇",
+   "大白蘑菇",
+   "一般白蘑菇"
+  ]
+ },
+ "photo-092": {
+  "x": 50.0,
+  "y": 45.0,
+  "d": 22,
+  "cloudTime": "115627",
+  "species": "小黃蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "一般黃蘑菇",
+   "小黃蘑菇",
+   "一般電蘑菇",
+   "大黃蘑菇"
+  ]
+ },
+ "photo-093": {
+  "x": 50.0,
+  "y": 45.0,
+  "d": 22,
+  "cloudTime": "115630",
+  "species": "小黃蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般電蘑菇",
+   "小黃蘑菇",
+   "大黃蘑菇",
+   "小白蘑菇"
+  ]
+ },
+ "photo-094": {
+  "x": 23.6,
+  "y": 45.0,
+  "d": 27,
+  "cloudTime": "115637",
+  "species": "一般火蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "一般火蘑菇",
+   "一般活動蘑菇",
+   "大火蘑菇",
+   "大紅蘑菇"
+  ]
+ },
+ "photo-095": {
+  "x": 47.2,
+  "y": 45.0,
+  "d": 28,
+  "cloudTime": "115646",
+  "species": "一般活動蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "巨大活動蘑菇",
+   "一般白蘑菇",
+   "一般活動蘑菇",
+   "一般毒蘑菇"
+  ]
+ },
+ "photo-096": {
+  "x": 47.2,
+  "y": 45.0,
+  "d": 28,
+  "cloudTime": "115651",
+  "species": "一般活動蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般活動蘑菇",
+   "巨大活動蘑菇",
+   "一般白蘑菇",
+   "大白蘑菇"
+  ]
+ },
+ "photo-097": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115700",
+  "species": "一般電蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "大黃蘑菇",
+   "小黃蘑菇",
+   "一般電蘑菇",
+   "一般黃蘑菇"
+  ]
+ },
+ "photo-098": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 22,
+  "cloudTime": "115703",
+  "species": "小灰蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般白蘑菇",
+   "一般灰蘑菇",
+   "小白蘑菇",
+   "小灰蘑菇"
+  ]
+ },
+ "photo-099": {
+  "x": 50.0,
+  "y": 45.0,
+  "d": 27,
+  "cloudTime": "115710",
+  "species": "一般水蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "大水蘑菇",
+   "一般藍蘑菇",
+   "一般水蘑菇",
+   "一般冰藍蘑菇"
+  ]
+ },
+ "photo-100": {
+  "x": 50.0,
+  "y": 45.0,
+  "d": 27,
+  "cloudTime": "115714",
+  "species": "一般水蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大水蘑菇",
+   "小藍蘑菇",
+   "一般水蘑菇",
+   "一般冰藍蘑菇"
+  ]
+ },
+ "photo-101": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115719",
+  "species": "一般火蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大紅蘑菇",
+   "一般活動蘑菇",
+   "一般紅蘑菇",
+   "一般火蘑菇"
+  ]
+ },
+ "photo-102": {
+  "x": 50.1,
+  "y": 45.0,
+  "d": 27,
+  "cloudTime": "115722",
+  "species": "一般紅蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般紅蘑菇",
+   "大紅蘑菇",
+   "大火蘑菇",
+   "一般火蘑菇"
+  ]
+ },
+ "photo-103": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 28,
+  "cloudTime": "115731",
+  "species": "一般活動蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "一般毒蘑菇",
+   "巨大活動蘑菇",
+   "一般白蘑菇",
+   "一般活動蘑菇"
+  ]
+ },
+ "photo-104": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 28,
+  "cloudTime": "115735",
+  "species": "一般活動蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大白蘑菇",
+   "巨大活動蘑菇",
+   "一般白蘑菇",
+   "一般活動蘑菇"
+  ]
+ },
+ "photo-105": {
+  "x": 50.0,
+  "y": 45.0,
+  "d": 27,
+  "cloudTime": "115739",
+  "species": "一般白蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "小白蘑菇",
+   "一般白蘑菇",
+   "一般活動蘑菇",
+   "一般灰蘑菇"
+  ]
+ },
+ "photo-106": {
+  "x": 25.9,
+  "y": 45.1,
+  "d": 22,
+  "cloudTime": "115744",
+  "species": "小冰藍蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "小冰藍蘑菇",
+   "小藍蘑菇",
+   "一般水晶蘑菇",
+   "一般冰藍蘑菇"
+  ]
+ },
+ "photo-107": {
+  "x": 25.6,
+  "y": 45.1,
+  "d": 32,
+  "cloudTime": "115751",
+  "species": "大灰蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "一般白蘑菇",
+   "大灰蘑菇",
+   "一般灰蘑菇",
+   "小灰蘑菇"
+  ]
+ },
+ "photo-108": {
+  "x": 50.1,
+  "y": 45.0,
+  "d": 27,
+  "cloudTime": "115755",
+  "species": "一般毒蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大毒蘑菇",
+   "一般毒蘑菇",
+   "一般白蘑菇",
+   "一般活動蘑菇"
+  ]
+ },
+ "photo-109": {
+  "x": 25.6,
+  "y": 45.1,
+  "d": 32,
+  "cloudTime": "115759",
+  "species": "大灰蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般白蘑菇",
+   "大灰蘑菇",
+   "大白蘑菇",
+   "小灰蘑菇"
+  ]
+ },
+ "photo-110": {
+  "x": 62.9,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115806",
+  "species": "一般電蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "大電蘑菇",
+   "大黃蘑菇",
+   "小黃蘑菇",
+   "一般電蘑菇"
+  ]
+ },
+ "photo-111": {
+  "x": 62.9,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115811",
+  "species": "一般電蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般電蘑菇",
+   "一般黃蘑菇",
+   "大電蘑菇",
+   "小黃蘑菇"
+  ]
+ },
+ "photo-112": {
+  "x": 51.1,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115815",
+  "species": "一般水蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大水蘑菇",
+   "小藍蘑菇",
+   "一般冰藍蘑菇",
+   "一般水蘑菇"
+  ]
+ },
+ "photo-113": {
+  "x": 59.5,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115820",
+  "species": "一般火蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般火蘑菇",
+   "大紅蘑菇",
+   "一般紅蘑菇",
+   "一般活動蘑菇"
+  ]
+ },
+ "photo-114": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115832",
+  "species": "一般電蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "大電蘑菇",
+   "大黃蘑菇",
+   "小黃蘑菇",
+   "一般電蘑菇"
+  ]
+ },
+ "photo-115": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115836",
+  "species": "一般電蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大電蘑菇",
+   "小黃蘑菇",
+   "一般電蘑菇",
+   "一般黃蘑菇"
+  ]
+ },
+ "photo-116": {
+  "x": 50.0,
+  "y": 45.0,
+  "d": 32,
+  "cloudTime": "115848",
+  "species": "大紫蘑菇",
+  "labelConfirmed": false,
+  "candidates": [
+   "大紫蘑菇",
+   "小紫蘑菇",
+   "一般紫蘑菇",
+   "大粉紅蘑菇"
+  ]
+ },
+ "photo-117": {
+  "x": 50.0,
+  "y": 45.0,
+  "d": 32,
+  "cloudTime": "115852",
+  "species": "大紫蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "一般粉紅蘑菇",
+   "大粉紅蘑菇",
+   "小紫蘑菇",
+   "大紫蘑菇"
+  ]
+ },
+ "photo-118": {
+  "x": 50.1,
+  "y": 45.1,
+  "d": 28,
+  "cloudTime": "115856",
+  "species": "一般活動蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大白蘑菇",
+   "一般活動蘑菇",
+   "巨大活動蘑菇",
+   "一般毒蘑菇"
+  ]
+ },
+ "photo-119": {
+  "x": 45.6,
+  "y": 45.1,
+  "d": 27,
+  "cloudTime": "115900",
+  "species": "一般紅蘑菇",
+  "labelConfirmed": true,
+  "candidates": [
+   "大紅蘑菇",
+   "一般紅蘑菇",
+   "大火蘑菇",
+   "小紅蘑菇"
+  ]
+ }
+}

@@ -40,9 +40,9 @@ ok(!html.includes('.cat.open.opts'),'修CSS選擇器bug');
 ok(DEFAULT_SCRIPT_URL==='https://script.google.com/macros/s/AKfycbyPSFiHhsYXMl1IqK1o036H4-PyS3aCC5BswYiWueHh-WmXlfgfGxcwuPVUTebJcOHCwQ/exec','預設雲端網址寫死');
 ok(resolveScriptUrl('')===DEFAULT_SCRIPT_URL&&resolveScriptUrl(null)===DEFAULT_SCRIPT_URL&&resolveScriptUrl('  ')===DEFAULT_SCRIPT_URL,'未填/清空用預設網址');
 ok(resolveScriptUrl(' https://example.com/exec ')==='https://example.com/exec','自填網址覆寫預設');
-ok(PHOTOS.length===44,'照片44張');
-ok(PHOTOS.every(p=>p.src.endsWith('-v6.jpg')),'v6快取破除檔名');
-ok(new Set(PHOTOS.map(p=>p.id)).size===44,'照片id不重複');
+ok(PHOTOS.length===119,'照片119張');
+ok(PHOTOS.every(p=>p.src.endsWith('-v7.jpg')),'v7快取破除檔名');
+ok(new Set(PHOTOS.map(p=>p.id)).size===119,'照片id不重複');
 // 本機+雲端合併：雲端優先、同裝置同照片不重複計
 const merged=mergeVotes(
  [{photoId:'photo-001',species:'小紫蘑菇',deviceId:'me'},{photoId:'photo-001',species:'小紫蘑菇',deviceId:'other'}],
@@ -56,4 +56,5 @@ ok(PHOTOS.every(p=>p.x>0&&p.x<100&&p.y>0&&p.y<100&&p.d>=20&&p.d<=40),'紅圈座�
 ok(html.includes('$("ring").style.width=(p.d||22)+"%"'),'紅圈大小依照片設定');
 const p11=PHOTOS.find(p=>p.id==='photo-011');
 ok(p11.x===50.1&&p11.y===45.1,'photo-011紅圈已修到小冰藍蘑菇上');
+ok(PHOTOS.every(p=>fs.existsSync(__dirname+'/'+p.src)),'119張照片檔案都存在');
 console.log(fail?('FAILED '+fail):'ALL PASS'); process.exit(fail?1:0);
