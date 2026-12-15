@@ -37,7 +37,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 4px;b
 <div><b id="stTotal">0</b><span>待標注照片</span></div>
 <div><b id="stMine">0</b><span>我已標注</span></div>
 <div><b id="stDone">0</b><span>共識達標</span></div>
-<div><b id="stMode">本機</b><span>投票模式</span></div>
+<div><b id="stMode">雲端</b><span>投票模式</span></div>
 </div>
 
 <div class="card" id="quizCard">
@@ -63,7 +63,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 4px;b
 
 <div class="card">
 <p class="q">⚙️ 雲端投票設定</p>
-<p class="small">填入 Google Apps Script 網址後，投票會跨用戶累計；未填時為本機示範模式，投票只存在這台裝置。部署步驟見隨附說明檔。</p>
+<p class="small">已預設連線雲端投票，打開就能跨用戶累計，不用自己填。下面可改成其他 Apps Script 網址覆寫預設；清空後儲存即恢復預設網址。</p>
+<p class="small" id="cloudStatus">雲端連線狀態：連線中…</p>
 <input type="text" id="scriptUrl" placeholder="https://script.google.com/macros/s/.../exec">
 <div class="row"><button class="btn" id="saveUrlBtn">儲存並連線</button></div>
 <p class="small">防重複：同一裝置同一張照片只能投一次（裝置識別碼去重）。清除瀏覽器資料可能重置，達標範本進 App 前會人工核對，避免灌票污染。</p>
@@ -73,6 +74,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 4px;b
 <script id="core">
 // ===== 純邏輯（可測試）=====
 var CONSENSUS = 10;
+var DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyPSFiHhsYXMl1IqK1o036H4-PyS3aCC5BswYiWueHh-WmXlfgfGxcwuPVUTebJcOHCwQ/exec";
 var CATEGORIES = [
 {name:"大屬性蘑菇",items:["大火蘑菇","大水蘑菇","大電蘑菇","大水晶蘑菇","大毒蘑菇"]},
 {name:"一般屬性蘑菇",items:["一般火蘑菇","一般水蘑菇","一般電蘑菇","一般水晶蘑菇","一般毒蘑菇"]},
@@ -115,6 +117,17 @@ var pool=all.slice(),out=[];
 for(var j=0;j<4&&pool.length;j++){seed=(seed*1103515245+12345)>>>0;out.push(pool.splice(seed%pool.length,1)[0]);}
 return out;
 }
+function resolveScriptUrl(saved){ // 用戶覆寫優先，沒填/清空用預設雲端網址
+var s=(saved||"").trim();
+return s||DEFAULT_SCRIPT_URL;
+}
+function mergeVotes(cloud,local){ // 雲端優先，本機補上雲端還沒有的（同裝置同照片只算一票）
+var seen={},out=[];
+(cloud||[]).concat(local||[]).forEach(function(v){
+if(!v||!v.photoId||!v.species||!v.deviceId)return;
+var k=v.photoId+"|"+v.deviceId; if(seen[k])return; seen[k]=1; out.push(v);
+}); return out;
+}
 function tally(votes){ // votes:[{photoId,species,deviceId}]
 var seen={},out={};
 votes.forEach(function(v){
@@ -132,7 +145,7 @@ var t=tally(votes),out=[];
 PHOTOS.forEach(function(p){var s=summarize(p.id,t[p.id]);if(s.confirmed)out.push({photoId:p.id,species:s.topSpecies,votes:s.topVotes,totalVotes:s.totalVotes});});
 return out;
 }
-if(typeof module!=="undefined")module.exports={CONSENSUS:CONSENSUS,CATEGORIES:CATEGORIES,PHOTOS:PHOTOS,tally:tally,summarize:summarize,confirmedList:confirmedList,allSpecies:allSpecies,candidatesFor:candidatesFor};
+if(typeof module!=="undefined")module.exports={CONSENSUS:CONSENSUS,DEFAULT_SCRIPT_URL:DEFAULT_SCRIPT_URL,resolveScriptUrl:resolveScriptUrl,mergeVotes:mergeVotes,CATEGORIES:CATEGORIES,PHOTOS:PHOTOS,tally:tally,summarize:summarize,confirmedList:confirmedList,allSpecies:allSpecies,candidatesFor:candidatesFor};
 </script>
 
 <script>
@@ -140,12 +153,13 @@ var $=function(id){return document.getElementById(id)};
 function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2600);}
 var deviceId=localStorage.getItem("ml_device")||("dev-"+Math.random().toString(36).slice(2)+Date.now().toString(36));
 localStorage.setItem("ml_device",deviceId);
-var scriptUrl=localStorage.getItem("ml_script")||"";
+var scriptUrl=resolveScriptUrl(localStorage.getItem("ml_script"));
 $("scriptUrl").value=scriptUrl;
 var localVotes=JSON.parse(localStorage.getItem("ml_votes")||"[]");
 var cloudVotes=null, idx=0, selected=null, skipped={};
-function votes(){return cloudVotes||localVotes;}
-function myVoted(){var s={};votes().forEach(function(v){if(v.deviceId===deviceId)s[v.photoId]=v.species;});return s;}
+function votes(){return mergeVotes(cloudVotes,localVotes);}
+function myVoted(){var s={};votes().forEach(function(v){if(v.deviceId===deviceId&&!s[v.photoId])s[v.photoId]=v.species;});return s;}
+function setCloudStatus(m){$("cloudStatus").textContent="雲端連線狀態："+m;}
 function current(){
 var mine=myVoted(),t=tally(votes());
 for(var i=0;i<PHOTOS.length;i++){
@@ -206,9 +220,20 @@ selected=species;
 var vote={photoId:p.id,species:species,deviceId:deviceId,time:new Date().toISOString()};
 if(scriptUrl){
 fetch(scriptUrl,{method:"POST",body:JSON.stringify(vote)}).then(function(r){return r.json();}).then(function(res){
-if(res.ok){toast("已送出："+species);selected=null;$("cats").style.display="none";loadCloud();}
+if(res.ok){
+if(!localVotes.some(function(v){return v.photoId===p.id&&v.deviceId===deviceId;})){
+localVotes.push(vote);localStorage.setItem("ml_votes",JSON.stringify(localVotes));
+}
+toast("已送出："+species);selected=null;$("cats").style.display="none";loadCloud();
+}
 else toast(res.error||"送出失敗");
-}).catch(function(){toast("連線失敗，請檢查 Apps Script 網址");});
+}).catch(function(){
+cloudVotes=null;setCloudStatus("連線失敗，暫用本機模式");
+if(!localVotes.some(function(v){return v.photoId===p.id&&v.deviceId===deviceId;})){
+localVotes.push(vote);localStorage.setItem("ml_votes",JSON.stringify(localVotes));
+}
+toast("雲端連不上，已先存本機："+species);selected=null;$("cats").style.display="none";render();
+});
 }else{
 if(localVotes.some(function(v){return v.photoId===p.id&&v.deviceId===deviceId;})){toast("這張你已經投過了");return;}
 localVotes.push(vote);localStorage.setItem("ml_votes",JSON.stringify(localVotes));
@@ -223,14 +248,22 @@ a.download="mushroom-confirmed.json";a.click();
 toast("已匯出 "+data.confirmed.length+" 張已確認範本");
 };
 function loadCloud(){
-if(!scriptUrl){cloudVotes=null;render();return;}
+if(!scriptUrl){cloudVotes=null;setCloudStatus("未設定，暫用本機模式");render();return;}
+setCloudStatus("連線中…");
 fetch(scriptUrl).then(function(r){return r.json();}).then(function(res){
-cloudVotes=res.votes||[];render();toast("已連線雲端投票");
-}).catch(function(){cloudVotes=null;render();toast("雲端連線失敗，暫用本機模式");});
+if(!res||res.ok===false)throw new Error("bad response");
+cloudVotes=res.votes||[];setCloudStatus("已連線雲端（雲端票數 "+cloudVotes.length+"）");render();toast("已連線雲端投票");
+}).catch(function(){cloudVotes=null;setCloudStatus("連線失敗，暫用本機模式");render();toast("雲端連線失敗，暫用本機模式");});
 }
 $("saveUrlBtn").onclick=function(){
-scriptUrl=$("scriptUrl").value.trim();localStorage.setItem("ml_script",scriptUrl);loadCloud();
+var v=$("scriptUrl").value.trim();
+scriptUrl=resolveScriptUrl(v);
+$("scriptUrl").value=scriptUrl;
+if(v&&v!==DEFAULT_SCRIPT_URL)localStorage.setItem("ml_script",v);
+else localStorage.removeItem("ml_script");
+loadCloud();
 };
+render(); // 先用本機紀錄顯示，雲端回來再合併更新，不白屏
 loadCloud();
 </script>
 </body></html>

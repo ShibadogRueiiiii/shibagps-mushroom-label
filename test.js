@@ -2,7 +2,7 @@ const fs=require('fs');
 const html=fs.readFileSync(__dirname+'/index.html','utf8');
 const core=html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];
 const m={exports:{}}; new Function('module','exports',core)(m,m.exports);
-const {CATEGORIES,PHOTOS,tally,summarize,confirmedList,CONSENSUS,allSpecies,candidatesFor}=m.exports;
+const {CATEGORIES,PHOTOS,tally,summarize,confirmedList,CONSENSUS,allSpecies,candidatesFor,DEFAULT_SCRIPT_URL,resolveScriptUrl,mergeVotes}=m.exports;
 let fail=0; const ok=(c,n)=>{console.log((c?'PASS':'FAIL')+' '+n); if(!c)fail++;};
 ok(CATEGORIES.length===6,'六分類');
 ok(CATEGORIES.reduce((a,c)=>a+c.items.length,0)===36,'共36種');
@@ -36,4 +36,17 @@ ok(!html.includes('type="search"'),'移除搜尋框不用打字');
 ok(html.includes('其他種類（全部 36 種）')&&html.includes('class="cand"'),'候選大按鈕+其他種類按鈕');
 ok(html.includes('catName')&&html.includes('+c.name+'),'分類標題文字有填入');
 ok(!html.includes('.cat.open.opts'),'修CSS選擇器bug');
+// v4 預設雲端網址
+ok(DEFAULT_SCRIPT_URL==='https://script.google.com/macros/s/AKfycbyPSFiHhsYXMl1IqK1o036H4-PyS3aCC5BswYiWueHh-WmXlfgfGxcwuPVUTebJcOHCwQ/exec','預設雲端網址寫死');
+ok(resolveScriptUrl('')===DEFAULT_SCRIPT_URL&&resolveScriptUrl(null)===DEFAULT_SCRIPT_URL&&resolveScriptUrl('  ')===DEFAULT_SCRIPT_URL,'未填/清空用預設網址');
+ok(resolveScriptUrl(' https://example.com/exec ')==='https://example.com/exec','自填網址覆寫預設');
+ok(PHOTOS.length===16,'照片16張');
+// 本機+雲端合併：雲端優先、同裝置同照片不重複計
+const merged=mergeVotes(
+ [{photoId:'photo-001',species:'小紫蘑菇',deviceId:'me'},{photoId:'photo-001',species:'小紫蘑菇',deviceId:'other'}],
+ [{photoId:'photo-001',species:'小紅蘑菇',deviceId:'me'},{photoId:'photo-002',species:'小紅蘑菇',deviceId:'me'}]);
+ok(merged.length===3,'合併去重3票');
+ok(summarize('photo-001',tally(merged)['photo-001']).topSpecies==='小紫蘑菇','合併雲端優先');
+ok(mergeVotes(null,[{photoId:'photo-001',species:'小紫蘑菇',deviceId:'me'}]).length===1,'雲端失敗退回本機票');
+ok(html.includes('id="cloudStatus"')&&html.includes('已預設連線雲端投票'),'連線狀態顯示+預設說明');
 console.log(fail?('FAILED '+fail):'ALL PASS'); process.exit(fail?1:0);
