@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShiBaGPS 蘑菇標注</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#E8F1FC;color:#16324F}
+header{background:#16324F;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:13px;opacity:.85}
+main{max-width:560px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(22,50,79,.08)}
+.stats{display:flex;gap:8px;text-align:center}.stats div{flex:1;background:#E8F1FC;border-radius:12px;padding:8px 2px}
+.stats b{display:block;font-size:20px;color:#2B7FFF}.stats span{font-size:12px}
+.photoWrap{position:relative;border-radius:14px;overflow:hidden;background:#dcebfb}
+.photoWrap img{width:100%;display:block}
+.ring{position:absolute;width:22%;aspect-ratio:1;border:4px solid #FF3B30;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(255,255,255,.8);pointer-events:none}
+.q{font-size:17px;font-weight:700;margin:12px 0 4px}.hint{font-size:13px;color:#5b748f;margin:0 0 10px}
+input[type=search],input[type=text]{width:100%;padding:11px 12px;border:1.5px solid #bcd4f2;border-radius:12px;font-size:16px;margin-bottom:10px}
+.cat{margin-bottom:8px}.cat>button{width:100%;text-align:left;background:#16324F;color:#fff;border:0;border-radius:12px;padding:11px 14px;font-size:15px;font-weight:700;cursor:pointer}
+.opts{display:none;grid-template-columns:1fr 1fr;gap:8px;padding:8px 0 2px}.cat.open.opts{display:grid}
+.opt{background:#E8F1FC;border:2px solid transparent;border-radius:12px;padding:12px 8px;font-size:15px;cursor:pointer;color:#16324F}
+.opt.sel{background:#2B7FFF;color:#fff;border-color:#16324F;font-weight:700}
+.row{display:flex;gap:8px}.row button{flex:1}
+.btn{background:#2B7FFF;color:#fff;border:0;border-radius:999px;padding:14px;font-size:16px;font-weight:700;cursor:pointer}
+.btn:disabled{background:#a9c6e8}.btn.ghost{background:#fff;color:#2B7FFF;border:2px solid #2B7FFF}
+.small{font-size:13px;color:#5b748f;line-height:1.6}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16324F;color:#fff;padding:11px 18px;border-radius:999px;display:none;z-index:9;max-width:90vw;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 4px;border-bottom:1px solid #e3edf9;text-align:left}
+.badge{background:#06C755;color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+</style></head><body>
+<header><h1>🍄 ShiBaGPS 蘑菇標注</h1><p>看紅圈裡的蘑菇，選出正確種類。同一種累計 10 票即確認為範本。</p></header>
+<main>
+<div class="card stats">
+<div><b id="stTotal">0</b><span>待標注照片</span></div>
+<div><b id="stMine">0</b><span>我已標注</span></div>
+<div><b id="stDone">0</b><span>共識達標</span></div>
+<div><b id="stMode">本機</b><span>投票模式</span></div>
+</div>
+
+<div class="card" id="quizCard">
+<div class="photoWrap"><img id="photo" alt="待標注蘑菇截圖"><div class="ring" id="ring"></div></div>
+<p class="q" id="qTitle">這是什麼蘑菇？</p>
+<p class="hint" id="qHint"></p>
+<input type="search" id="search" placeholder="🔍 搜尋種類，例如：小紅、水晶、奇異">
+<div id="cats"></div>
+<div class="row">
+<button class="btn ghost" id="skipBtn">跳過這張</button>
+<button class="btn" id="submitBtn" disabled>送出答案</button>
+</div>
+</div>
+
+<div class="card">
+<p class="q">📊 目前票數</p>
+<div id="board"></div>
+<div class="row" style="margin-top:10px">
+<button class="btn ghost" id="exportBtn">匯出已確認清單 JSON</button>
+</div>
+<p class="small">匯出檔供開發者統整，把達標範本裁切更新進 ShiBaGPS App 內建資料庫。進 App 前仍會人工核對。</p>
+</div>
+
+<div class="card">
+<p class="q">⚙️ 雲端投票設定</p>
+<p class="small">填入 Google Apps Script 網址後，投票會跨用戶累計；未填時為本機示範模式，投票只存在這台裝置。部署步驟見隨附說明檔。</p>
+<input type="text" id="scriptUrl" placeholder="https://script.google.com/macros/s/.../exec">
+<div class="row"><button class="btn" id="saveUrlBtn">儲存並連線</button></div>
+<p class="small">防重複：同一裝置同一張照片只能投一次（裝置識別碼去重）。清除瀏覽器資料可能重置，達標範本進 App 前會人工核對，避免灌票污染。</p>
+</div>
+</main><div id="toast"></div>
+
+<script id="core">
+// ===== 純邏輯（可測試）=====
+var CONSENSUS = 10;
+var CATEGORIES = [
+{name:"大屬性蘑菇",items:["大火蘑菇","大水蘑菇","大電蘑菇","大水晶蘑菇","大毒蘑菇"]},
+{name:"一般屬性蘑菇",items:["一般火蘑菇","一般水蘑菇","一般電蘑菇","一般水晶蘑菇","一般毒蘑菇"]},
+{name:"大彩色蘑菇",items:["大紅蘑菇","大藍蘑菇","大黃蘑菇","大白蘑菇","大紫蘑菇","大粉紅蘑菇","大灰蘑菇","大冰藍蘑菇"]},
+{name:"一般彩色蘑菇",items:["一般紅蘑菇","一般藍蘑菇","一般黃蘑菇","一般白蘑菇","一般紫蘑菇","一般粉紅蘑菇","一般灰蘑菇","一般冰藍蘑菇"]},
+{name:"小彩色蘑菇",items:["小紅蘑菇","小藍蘑菇","小黃蘑菇","小白蘑菇","小紫蘑菇","小粉紅蘑菇","小灰蘑菇","小冰藍蘑菇"]},
+{name:"活動蘑菇",items:["一般活動蘑菇","巨大活動蘑菇"]}
+];
+// 照片清單：之後從雲端資料夾下載新截圖、裁切後加進這裡更新網站
+// x,y 為紅圈中心位置（百分比）
+var PHOTOS = [
+{id:"photo-001",src:"photos/photo-001.jpg",x:24,y:83},
+{id:"photo-002",src:"photos/photo-002.jpg",x:62,y:29},
+{id:"photo-003",src:"photos/photo-003.jpg",x:25,y:62},
+{id:"photo-004",src:"photos/photo-004.jpg",x:55,y:56},
+{id:"photo-005",src:"photos/photo-005.jpg",x:35,y:57},
+{id:"photo-006",src:"photos/photo-006.jpg",x:85,y:70},
+{id:"photo-007",src:"photos/photo-007.jpg",x:82,y:66},
+{id:"photo-008",src:"photos/photo-008.jpg",x:44,y:58}
+];
+function tally(votes){ // votes:[{photoId,species,deviceId}]
+var seen={},out={};
+votes.forEach(function(v){
+var k=v.photoId+"|"+v.deviceId; if(seen[k])return; seen[k]=1;
+out[v.photoId]=out[v.photoId]||{}; out[v.photoId][v.species]=(out[v.photoId][v.species]||0)+1;
+}); return out;
+}
+function summarize(photoId,counts){
+var best=null,bestN=0,total=0;
+Object.keys(counts||{}).forEach(function(s){total+=counts[s];if(counts[s]>bestN){best=s;bestN=counts[s];}});
+return {photoId:photoId,topSpecies:best,topVotes:bestN,totalVotes:total,confirmed:bestN>=CONSENSUS};
+}
+function confirmedList(votes){
+var t=tally(votes),out=[];
+PHOTOS.forEach(function(p){var s=summarize(p.id,t[p.id]);if(s.confirmed)out.push({photoId:p.id,species:s.topSpecies,votes:s.topVotes,totalVotes:s.totalVotes});});
+return out;
+}
+if(typeof module!=="undefined")module.exports={CONSENSUS:CONSENSUS,CATEGORIES:CATEGORIES,PHOTOS:PHOTOS,tally:tally,summarize:summarize,confirmedList:confirmedList};
+</script>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2600);}
+var deviceId=localStorage.getItem("ml_device")||("dev-"+Math.random().toString(36).slice(2)+Date.now().toString(36));
+localStorage.setItem("ml_device",deviceId);
+var scriptUrl=localStorage.getItem("ml_script")||"";
+$("scriptUrl").value=scriptUrl;
+var localVotes=JSON.parse(localStorage.getItem("ml_votes")||"[]");
+var cloudVotes=null, idx=0, selected=null, skipped={};
+function votes(){return cloudVotes||localVotes;}
+function myVoted(){var s={};votes().forEach(function(v){if(v.deviceId===deviceId)s[v.photoId]=v.species;});return s;}
+function current(){
+var mine=myVoted(),t=tally(votes());
+for(var i=0;i<PHOTOS.length;i++){
+var p=PHOTOS[(idx+i)%PHOTOS.length];
+if(mine[p.id]||skipped[p.id])continue;
+if(summarize(p.id,t[p.id]).confirmed)continue;
+return p;
+} return null;
+}
+function renderCats(filter){
+var html="";
+CATEGORIES.forEach(function(c,ci){
+var items=c.items.filter(function(s){return!filter||s.indexOf(filter)>=0;});
+if(!items.length)return;
+html+='<div class="cat'+(filter||ci===0?" open":"")+'"><button type="button" onclick="this.parentNode.classList.toggle(\'open\')"></button><div class="opts">';
+items.forEach(function(s){html+='<button type="button" class="opt'+(selected===s?" sel":"")+'" data-s="'+s+'">'+s+'</button>';});
+html+="</div></div>";
+});
+$("cats").innerHTML=html||'<p class="small">找不到符合的種類</p>';
+Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){
+b.onclick=function(){selected=b.dataset.s;renderCats($("search").value.trim());$("submitBtn").disabled=false;};
+});
+}
+function render(){
+var mine=myVoted(),t=tally(votes()),done=confirmedList(votes()).length;
+$("stTotal").textContent=PHOTOS.length;
+$("stMine").textContent=Object.keys(mine).length;
+$("stDone").textContent=done;
+$("stMode").textContent=cloudVotes?"雲端":"本機";
+var p=current();
+if(p){
+$("photo").src=p.src;$("ring").style.left=p.x+"%";$("ring").style.top=p.y+"%";$("ring").style.display="block";
+var s=summarize(p.id,t[p.id]);
+$("qTitle").textContent="這是什麼蘑菇？（"+p.id+"）";
+$("qHint").textContent=s.totalVotes?("目前最高票："+s.topSpecies+" "+s.topVotes+" 票，滿 "+CONSENSUS+" 票確認"):"還沒有人標注這張，你是第一個！";
+$("submitBtn").disabled=!selected;$("skipBtn").disabled=false;
+}else{
+$("photo").removeAttribute("src");$("ring").style.display="none";
+$("qTitle").textContent="🎉 目前照片都標注完了";
+$("qHint").textContent="新截圖加入後會再出現，謝謝你的幫忙！";
+$("submitBtn").disabled=true;$("skipBtn").disabled=true;
+}
+var rows=PHOTOS.map(function(ph){
+var s=summarize(ph.id,t[ph.id]);
+return "<tr><td>"+ph.id+"</td><td>"+(s.topSpecies||"—")+"</td><td>"+s.topVotes+" / "+CONSENSUS+" 票</td><td>"+(s.confirmed?'<span class="badge">已確認</span>':"標注中")+"</td></tr>";
+}).join("");
+$("board").innerHTML="<table><tr><th>照片</th><th>最高票種類</th><th>票數</th><th>狀態</th></tr>"+rows+"</table>";
+renderCats($("search").value.trim());
+}
+$("search").oninput=function(){renderCats(this.value.trim());};
+$("skipBtn").onclick=function(){var p=current();if(p){skipped[p.id]=1;selected=null;render();}};
+$("submitBtn").onclick=function(){
+var p=current();if(!p||!selected)return;
+var vote={photoId:p.id,species:selected,deviceId:deviceId,time:new Date().toISOString()};
+if(scriptUrl){
+fetch(scriptUrl,{method:"POST",body:JSON.stringify(vote)}).then(function(r){return r.json();}).then(function(res){
+if(res.ok){toast("已送出："+selected);selected=null;loadCloud();}
+else toast(res.error||"送出失敗");
+}).catch(function(){toast("連線失敗，請檢查 Apps Script 網址");});
+}else{
+if(localVotes.some(function(v){return v.photoId===p.id&&v.deviceId===deviceId;})){toast("這張你已經投過了");return;}
+localVotes.push(vote);localStorage.setItem("ml_votes",JSON.stringify(localVotes));
+toast("已送出（本機模式）："+selected);selected=null;render();
+}
+};
+$("exportBtn").onclick=function(){
+var data={exportedAt:new Date().toISOString(),consensus:CONSENSUS,confirmed:confirmedList(votes())};
+var a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+a.download="mushroom-confirmed.json";a.click();
+toast("已匯出 "+data.confirmed.length+" 張已確認範本");
+};
+function loadCloud(){
+if(!scriptUrl){cloudVotes=null;render();return;}
+fetch(scriptUrl).then(function(r){return r.json();}).then(function(res){
+cloudVotes=res.votes||[];render();toast("已連線雲端投票");
+}).catch(function(){cloudVotes=null;render();toast("雲端連線失敗，暫用本機模式");});
+}
+$("saveUrlBtn").onclick=function(){
+scriptUrl=$("scriptUrl").value.trim();localStorage.setItem("ml_script",scriptUrl);loadCloud();
+};
+loadCloud();
+</script>
+</body></html>
